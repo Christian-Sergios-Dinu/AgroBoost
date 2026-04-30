@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Irrigation Systems: Saving Water and Money - Agroboost</title>
+    <style>
+        :root {
+            --primary-color: #2d6a4f;
+            --secondary-color: #40916c;
+            --light-color: #d8f3dc;
+            --dark-color: #1b4332;
+            --accent-color: #f4a261;
+            --text-color: #333;
+            --light-text: #f8f9fa;
+            --border-radius: 12px;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.7;
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background-color: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo-link {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 12px;
+        }
+        
+        .site-logo {
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+        
+        .logo-link:hover .site-logo {
+            transform: scale(1.05);
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: var(--primary-color);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+        
+        nav ul li a:hover {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* Article Hero */
+        .article-hero {
+            background: linear-gradient(135deg, var(--light-color) 0%, #b7e4c7 100%);
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .article-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+        
+        .article-hero-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .article-hero h1 {
+            font-size: 3.2rem;
+            color: var(--dark-color);
+            margin-bottom: 25px;
+            line-height: 1.1;
+            font-weight: 800;
+        }
+        
+        .article-meta {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            color: #444;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .article-meta span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+        
+        .featured-image {
+            margin: 50px 0;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .featured-image:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .featured-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+        
+        .featured-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Article Content */
+        .article-content {
+            background: white;
+            padding: 60px 50px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            margin: 60px 0;
+            position: relative;
+        }
+        
+        .article-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 20px 20px 0 0;
+        }
+        
+        .article-content h2 {
+            color: var(--dark-color);
+            margin: 40px 0 20px;
+            font-size: 2.2rem;
+            font-weight: 800;
+            line-height: 1.3;
+        }
+        
+        .article-content h2:first-child {
+            margin-top: 0;
+        }
+        
+        .article-content h3 {
+            color: var(--primary-color);
+            margin: 30px 0 15px;
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+        
+        .article-content p {
+            margin-bottom: 25px;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #555;
+        }
+        
+        .article-content ul, .article-content ol {
+            margin: 25px 0;
+            padding-left: 30px;
+        }
+        
+        .article-content li {
+            margin-bottom: 12px;
+            font-size: 1.2rem;
+            line-height: 1.7;
+            color: #555;
+        }
+        
+        .key-points {
+            background: linear-gradient(135deg, var(--light-color), #b7e4c7);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            margin: 40px 0;
+            border-left: 5px solid var(--primary-color);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .key-points::before {
+            content: '💧';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            opacity: 0.2;
+        }
+        
+        .key-points h3 {
+            color: var(--dark-color);
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .key-points ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        
+        .key-points li {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            position: relative;
+        }
+        
+        .key-points li::before {
+            content: '✓';
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        /* Savings Table */
+        .savings-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .savings-table th, .savings-table td {
+            padding: 15px 20px;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .savings-table th {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        
+        .savings-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .savings-table tr:hover {
+            background-color: var(--light-color);
+        }
+        
+        .savings-highlight {
+            color: #27ae60;
+            font-weight: 700;
+        }
+        
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(45, 106, 79, 0.3);
+            margin: 40px 0;
+        }
+        
+        .back-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(45, 106, 79, 0.4);
+        }
+        
+        .article-tags {
+            display: flex;
+            gap: 10px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .tag {
+            background: var(--light-color);
+            color: var(--primary-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .tag:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--dark-color), #0d2c1a);
+            color: white;
+            padding: 80px 0 30px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            color: var(--light-color);
+            font-weight: 700;
+        }
+        
+        .footer-column p {
+            color: #ccc;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .social-link:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .article-hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .article-content {
+                padding: 50px 40px;
+            }
+            
+            .savings-table {
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .article-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .article-hero {
+                padding: 100px 0 60px;
+            }
+            
+            .article-meta {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .article-content {
+                padding: 40px 30px;
+                margin: 40px 0;
+            }
+            
+            .article-content h2 {
+                font-size: 1.8rem;
+            }
+            
+            .article-content h3 {
+                font-size: 1.4rem;
+            }
+            
+            .article-content p, .article-content li {
+                font-size: 1.1rem;
+            }
+            
+            .key-points {
+                padding: 30px 25px;
+            }
+            
+            .savings-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .footer-container {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <!-- WordPress Logo -->
+            <a href="s.html" class="logo-link">
+                <img src="https://christiandinu46-xqwkv.wordpress.com/wp-content/uploads/2025/10/site_logo_bsky.png" 
+                     alt="Agroboost - Agricultural Marketplace" 
+                     width="52" height="52"
+                     class="site-logo">
+                <div class="logo-text">Agroboost</div>
+            </a>
+            
+            <nav>
+                <ul>
+                    <li><a href="s.html">Home</a></li>
+                    <li><a href="products.html">Our Products</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="marketplace.html">Marketplace</a></li>
+                    <li><a href="news.html">News</a></li>
+                    <li><a href="aboutus.html">About us</a></li>
+                    <li><a href="careers.html">Careers</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Article Hero -->
+    <section class="article-hero">
+        <div class="container">
+            <div class="article-hero-content">
+                <h1>Smart Irrigation Systems: Saving Water and Money</h1>
+                <div class="article-meta">
+                    <span>📅 Published: September 20, 2025</span>
+                    <span>🏷️ Category: Irrigation</span>
+                    <span>👨‍💼 Author: David Thompson</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="featured-image">
+            <img src="https://images.unsplash.com/photo-1560493676-04071c5f467b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Smart irrigation technology">
+        </div>
+
+        <div class="article-tags">
+            <span class="tag">Smart Irrigation</span>
+            <span class="tag">Water Conservation</span>
+            <span class="tag">Agricultural Technology</span>
+            <span class="tag">Sustainability</span>
+            <span class="tag">Farm Efficiency</span>
+        </div>
+
+        <a href="news.html" class="back-button">
+            ← Back to Agricultural News
+        </a>
+
+        <div class="article-content">
+            <h2>The Evolution of Agricultural Irrigation</h2>
+            
+            <p>Smart irrigation represents the next evolutionary step in agricultural water management, combining sensor technology, data analytics, and automated control systems to optimize water use. As water scarcity becomes an increasing concern globally, these systems are proving essential for sustainable farming operations.</p>
+
+            <div class="key-points">
+                <h3>Smart Irrigation Benefits</h3>
+                <ul>
+                    <li>Reduce water usage by 30-50% compared to traditional methods</li>
+                    <li>Increase crop yields by 10-25% through optimal watering</li>
+                    <li>Reduce energy costs by 20-40% through efficient pumping</li>
+                    <li>Provide ROI within 1-3 growing seasons</li>
+                </ul>
+            </div>
+
+            <h2>Core Components of Smart Irrigation Systems</h2>
+            
+            <p>Modern smart irrigation systems integrate several key technologies:</p>
+
+            <h3>Soil Moisture Sensors</h3>
+            <p>Advanced sensors measure soil moisture at multiple depths, providing real-time data on actual plant water needs rather than relying on scheduled irrigation.</p>
+
+            <h3>Weather Stations and ET Controllers</h3>
+            <p>On-site weather stations measure temperature, humidity, wind speed, and solar radiation to calculate evapotranspiration rates and adjust irrigation accordingly.</p>
+
+            <h3>Remote Control and Monitoring</h3>
+            <p>Farmers can monitor and control irrigation systems from smartphones or computers, receiving alerts for system issues or changing conditions.</p>
+
+            <h2>Water Savings and Efficiency Gains</h2>
+            
+            <p>The primary benefit of smart irrigation is significant water conservation:</p>
+
+            <table class="savings-table">
+                <thead>
+                    <tr>
+                        <th>Crop Type</th>
+                        <th>Traditional Usage</th>
+                        <th>Smart System Usage</th>
+                        <th>Water Savings</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Corn</td>
+                        <td>24-30 inches/season</td>
+                        <td>16-20 inches/season</td>
+                        <td class="savings-highlight">30-40%</td>
+                    </tr>
+                    <tr>
+                        <td>Cotton</td>
+                        <td>28-36 inches/season</td>
+                        <td>18-24 inches/season</td>
+                        <td class="savings-highlight">35-45%</td>
+                    </tr>
+                    <tr>
+                        <td>Alfalfa</td>
+                        <td>48-60 inches/season</td>
+                        <td>32-42 inches/season</td>
+                        <td class="savings-highlight">30-35%</td>
+                    </tr>
+                    <tr>
+                        <td>Fruit Trees</td>
+                        <td>36-48 inches/season</td>
+                        <td>24-32 inches/season</td>
+                        <td class="savings-highlight">35-40%</td>
+                    </tr>
+                    <tr>
+                        <td>Vegetables</td>
+                        <td>18-24 inches/season</td>
+                        <td>12-16 inches/season</td>
+                        <td class="savings-highlight">30-35%</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>System Types and Applications</h2>
+            
+            <p>Different smart irrigation technologies suit various farming operations:</p>
+
+            <h3>Drip Irrigation Automation</h3>
+            <p>Pressure-compensating emitters and flow sensors ensure uniform water distribution while minimizing waste. These systems are ideal for row crops, orchards, and vineyards.</p>
+
+            <h3>Center Pivot Upgrades</h3>
+            <p>Modern center pivots can be equipped with variable rate irrigation (VRI) technology that applies different amounts of water to different parts of the field based on soil type and crop needs.</p>
+
+            <h3>Micro-Sprinkler Systems</h3>
+            <p>Combining the efficiency of drip with the coverage of sprinklers, these systems are perfect for high-value crops and irregular field shapes.</p>
+
+            <h2>Data Integration and Decision Support</h2>
+            
+            <p>The true power of smart irrigation lies in data integration:</p>
+
+            <h3>Soil Mapping Integration</h3>
+            <p>Combining irrigation data with detailed soil maps allows for precise water application based on soil water-holding capacity and root depth.</p>
+
+            <h3>Crop Growth Modeling</h3>
+            <p>Advanced systems incorporate crop growth models to predict water needs throughout the growing season, adjusting irrigation before stress occurs.</p>
+
+            <h3>Yield Monitoring Correlation</h3>
+            <p>Linking irrigation data with yield monitor information helps identify optimal watering strategies for maximum productivity.</p>
+
+            <h2>Cost Analysis and Return on Investment</h2>
+            
+            <p>While smart irrigation requires upfront investment, the financial returns are compelling:</p>
+
+            <div class="key-points">
+                <h3>ROI Analysis (100-acre farm)</h3>
+                <ul>
+                    <li><strong>System Cost:</strong> $40,000 - $80,000</li>
+                    <li><strong>Annual Water Savings:</strong> $8,000 - $15,000</li>
+                    <li><strong>Energy Savings:</strong> $3,000 - $6,000</li>
+                    <li><strong>Yield Increase Value:</strong> $10,000 - $25,000</li>
+                    <li><strong>Payback Period:</strong> 1.5 - 3 years</li>
+                </ul>
+            </div>
+
+            <h2>Implementation Strategies</h2>
+            
+            <p>Successful smart irrigation implementation requires careful planning:</p>
+
+            <h3>Phased Approach</h3>
+            <p>Many farmers start with basic soil moisture sensors and gradually add more advanced features like VRI and weather integration.</p>
+
+            <h3>Professional Assessment</h3>
+            <p>Consulting with irrigation specialists can help identify the most appropriate technology for specific soil types, crops, and water sources.</p>
+
+            <h3>Staff Training</h3>
+            <p>Proper training ensures that farm staff can effectively operate and maintain the system, maximizing its benefits.</p>
+
+            <h2>Water Quality and Environmental Benefits</h2>
+            
+            <p>Beyond water conservation, smart irrigation provides significant environmental advantages:</p>
+
+            <ul>
+                <li><strong>Reduced Nutrient Leaching:</strong> Precise watering minimizes fertilizer runoff</li>
+                <li><strong>Energy Conservation:</strong> Less water pumping reduces energy consumption</li>
+                <li><strong>Soil Health:</strong> Optimal moisture levels improve soil structure and biology</li>
+                <li><strong>Water Source Protection:</strong> Reduced extraction from aquifers and rivers</li>
+            </ul>
+
+            <h2>Case Studies: Real-World Success Stories</h2>
+            
+            <p>Several farming operations have achieved remarkable results with smart irrigation:</p>
+
+            <h3>Thompson Farms</h3>
+            <p>This 800-acre operation reduced water usage by 45% while increasing corn yields by 18% through integrated soil moisture monitoring and VRI technology.</p>
+
+            <h3>Valley Vineyards</h3>
+            <p>A premium wine grape operation achieved 35% water savings and improved grape quality through precision drip irrigation with soil sensor feedback.</p>
+
+            <h2>Future Trends in Smart Irrigation</h2>
+            
+            <p>The technology continues to evolve with several exciting developments:</p>
+
+            <h3>AI-Powered Optimization</h3>
+            <p>Artificial intelligence algorithms are being developed to continuously optimize irrigation schedules based on historical data and real-time conditions.</p>
+
+            <h3>Wireless Sensor Networks</h3>
+            <p>Low-power, long-range wireless technology enables cost-effective sensor deployment across large areas without extensive wiring.</p>
+
+            <h3>Integration with Other Farm Systems</h3>
+            <p>Future systems will seamlessly integrate irrigation data with planting, spraying, and harvesting operations for comprehensive farm management.</p>
+
+            <h2>Getting Started: Practical Recommendations</h2>
+            
+            <p>For farmers considering smart irrigation, we recommend:</p>
+
+            <ol>
+                <li>Conduct a water audit to establish baseline usage</li>
+                <li>Start with basic soil moisture monitoring on a representative field</li>
+                <li>Work with reputable suppliers who offer training and support</li>
+                <li>Take advantage of available grants and incentive programs</li>
+                <li>Plan for ongoing maintenance and system updates</li>
+                <li>Monitor results carefully and adjust practices based on data</li>
+            </ol>
+
+            <p>Smart irrigation represents one of the most immediately impactful technologies available to farmers today, offering both environmental sustainability and economic benefits through optimized water management.</p>
+        </div>
+
+        <a href="news.html" class="back-button">
+            ← Back to Agricultural News
+        </a>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h3>About Agroboost</h3>
+                    <p>Agroboost is Greece's premier digital agricultural marketplace, connecting producers directly with consumers and businesses while preserving traditional farming values.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">fb</a>
+                        <a href="#" class="social-link">ig</a>
+                        <a href="#" class="social-link">in</a>
+                        <a href="#" class="social-link">yt</a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="s.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="marketplace.html">Marketplace</a></li>
+                        <li><a href="news.html">News & Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="services.html">Agricultural Machinery</a></li>
+                        <li><a href="services.html">Fertilizers & Protection</a></li>
+                        <li><a href="services.html">Consulting Services</a></li>
+                        <li><a href="services.html">Export Assistance</a></li>
+                        <li><a href="services.html">Training Programs</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><a href="tel:+302101234567">+30 210 123 4567</a></li>
+                        <li><a href="mailto:info@agroboost.gr">info@agroboost.gr</a></li>
+                        <li><a href="#">Agricultural Business Park<br>Athens, Greece 10445</a></li>
+                        <li><a href="contact.html">Get Directions</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Agroboost - Greek Agricultural Marketplace. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+                header.style.boxShadow = '0 5px 30px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+                header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.08)';
+            }
+        });
+
+        // Animation on scroll for article content
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.article-content h2, .article-content h3, .key-points, .savings-table');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        }
+
+        // Set initial state for animation
+        document.querySelectorAll('.article-content h2, .article-content h3, .key-points, .savings-table').forEach(element => {
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(30px)';
+            element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        });
+
+        // Add scroll event listener
+        window.addEventListener('scroll', animateOnScroll);
+        // Initial check
+        animateOnScroll();
+
+        console.log('Agroboost Smart Irrigation Article loaded successfully!');
+    </script>
+</body>
+</html>

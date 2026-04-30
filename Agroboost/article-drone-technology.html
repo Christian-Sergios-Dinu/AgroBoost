@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How Drone Technology is Changing Modern Farming - Agroboost</title>
+    <style>
+        :root {
+            --primary-color: #2d6a4f;
+            --secondary-color: #40916c;
+            --light-color: #d8f3dc;
+            --dark-color: #1b4332;
+            --accent-color: #f4a261;
+            --text-color: #333;
+            --light-text: #f8f9fa;
+            --border-radius: 12px;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.7;
+            color: var(--text-color);
+            background-color: #f8f9fa;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background-color: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo-link {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 12px;
+        }
+        
+        .site-logo {
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+        
+        .logo-link:hover .site-logo {
+            transform: scale(1.05);
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: var(--primary-color);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+        
+        nav ul li a:hover {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* Article Hero */
+        .article-hero {
+            background: linear-gradient(135deg, var(--light-color) 0%, #b7e4c7 100%);
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .article-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+        
+        .article-hero-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .article-hero h1 {
+            font-size: 3.5rem;
+            color: var(--dark-color);
+            margin-bottom: 25px;
+            line-height: 1.1;
+            font-weight: 800;
+        }
+        
+        .article-meta {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            color: #444;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .article-meta span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+        
+        .featured-image {
+            margin: 50px 0;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .featured-image:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .featured-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+        
+        .featured-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Article Content */
+        .article-content {
+            background: white;
+            padding: 60px 50px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            margin: 60px 0;
+            position: relative;
+        }
+        
+        .article-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 20px 20px 0 0;
+        }
+        
+        .article-content h2 {
+            color: var(--dark-color);
+            margin: 40px 0 20px;
+            font-size: 2.2rem;
+            font-weight: 800;
+            line-height: 1.3;
+        }
+        
+        .article-content h2:first-child {
+            margin-top: 0;
+        }
+        
+        .article-content h3 {
+            color: var(--primary-color);
+            margin: 30px 0 15px;
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+        
+        .article-content p {
+            margin-bottom: 25px;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #555;
+        }
+        
+        .article-content ul, .article-content ol {
+            margin: 25px 0;
+            padding-left: 30px;
+        }
+        
+        .article-content li {
+            margin-bottom: 12px;
+            font-size: 1.2rem;
+            line-height: 1.7;
+            color: #555;
+        }
+        
+        .key-points {
+            background: linear-gradient(135deg, var(--light-color), #b7e4c7);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            margin: 40px 0;
+            border-left: 5px solid var(--primary-color);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .key-points::before {
+            content: '💡';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            opacity: 0.2;
+        }
+        
+        .key-points h3 {
+            color: var(--dark-color);
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .key-points ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        
+        .key-points li {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            position: relative;
+        }
+        
+        .key-points li::before {
+            content: '✓';
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(45, 106, 79, 0.3);
+            margin: 40px 0;
+        }
+        
+        .back-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(45, 106, 79, 0.4);
+        }
+        
+        .article-tags {
+            display: flex;
+            gap: 10px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .tag {
+            background: var(--light-color);
+            color: var(--primary-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .tag:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--dark-color), #0d2c1a);
+            color: white;
+            padding: 80px 0 30px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            color: var(--light-color);
+            font-weight: 700;
+        }
+        
+        .footer-column p {
+            color: #ccc;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .social-link:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .article-hero h1 {
+                font-size: 3rem;
+            }
+            
+            .article-content {
+                padding: 50px 40px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .article-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .article-hero {
+                padding: 100px 0 60px;
+            }
+            
+            .article-meta {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .article-content {
+                padding: 40px 30px;
+                margin: 40px 0;
+            }
+            
+            .article-content h2 {
+                font-size: 1.8rem;
+            }
+            
+            .article-content h3 {
+                font-size: 1.4rem;
+            }
+            
+            .article-content p, .article-content li {
+                font-size: 1.1rem;
+            }
+            
+            .key-points {
+                padding: 30px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <!-- WordPress Logo -->
+            <a href="s.html" class="logo-link">
+                <img src="https://christiandinu46-xqwkv.wordpress.com/wp-content/uploads/2025/10/site_logo_bsky.png" 
+                     alt="Agroboost - Agricultural Marketplace" 
+                     width="52" height="52"
+                     class="site-logo">
+                <div class="logo-text">Agroboost</div>
+            </a>
+            
+            <nav>
+                <ul>
+                    <li><a href="s.html">Home</a></li>
+                    <li><a href="products.html">Our Products</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="marketplace.html">Marketplace</a></li>
+                    <li><a href="news.html">News</a></li>
+                    <li><a href="aboutus.html">About us</a></li>
+                    <li><a href="careers.html">Careers</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Article Hero -->
+    <section class="article-hero">
+        <div class="container">
+            <div class="article-hero-content">
+                <h1>How Drone Technology is Revolutionizing Greek Agriculture</h1>
+                <div class="article-meta">
+                    <span>📅 Published: October 10, 2025</span>
+                    <span>🏷️ Category: Agricultural Technology</span>
+                    <span>👨‍💼 Author: Dimitris Papadopoulos</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="featured-image">
+            <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Agricultural drone technology in Greek farming">
+        </div>
+
+        <div class="article-tags">
+            <span class="tag">Drone Technology</span>
+            <span class="tag">Precision Agriculture</span>
+            <span class="tag">Greek Farming</span>
+            <span class="tag">Innovation</span>
+            <span class="tag">Sustainable Farming</span>
+        </div>
+
+        <a href="news.html" class="back-button">
+            ← Back to Agricultural News
+        </a>
+
+        <div class="article-content">
+            <h2>The Drone Revolution in Greek Agriculture</h2>
+            
+            <p>Unmanned aerial vehicles, commonly known as drones, are transforming modern Greek agriculture by providing farmers with unprecedented capabilities for monitoring, analyzing, and managing their crops across the diverse landscapes of Greece. What started as experimental technology has quickly become an essential tool for progressive farming operations from Crete to Macedonia.</p>
+
+            <div class="key-points">
+                <h3>Key Benefits for Greek Farmers</h3>
+                <ul>
+                    <li>Reduce field scouting time by up to 85% across mountainous terrain</li>
+                    <li>Identify crop stress in olive groves 10-14 days before visible symptoms appear</li>
+                    <li>Reduce chemical usage by 30-50% through targeted application in vineyards</li>
+                    <li>Provide ROI within 1-2 growing seasons for most Greek farms</li>
+                </ul>
+            </div>
+
+            <h2>Crop Monitoring and Health Assessment in Greek Conditions</h2>
+            
+            <p>Modern agricultural drones equipped with multispectral and hyperspectral sensors can capture data beyond what the human eye can see, particularly valuable for Greece's varied microclimates. These advanced imaging capabilities allow Greek farmers to:</p>
+
+            <h3>NDVI Analysis for Olive Groves</h3>
+            <p>Normalized Difference Vegetation Index (NDVI) mapping uses near-infrared light to assess plant health in Greece's extensive olive groves. Healthy olive trees reflect more near-infrared light, while stressed plants absorb it. This allows farmers to identify issues before they become visible, enabling early intervention in critical growing regions like Kalamata and Crete.</p>
+
+            <h3>Thermal Imaging for Vineyard Management</h3>
+            <p>Thermal cameras can detect variations in crop temperature in Greek vineyards, which often indicate water stress in the hot Mediterranean climate. This technology is particularly valuable for irrigation management in wine-producing regions like Nemea and Naousa.</p>
+
+            <h2>Precision Spraying and Application in Greek Agriculture</h2>
+            
+            <p>Drone-based spraying systems are revolutionizing how Greek farmers apply fertilizers, pesticides, and other treatments across challenging terrain:</p>
+
+            <h3>Targeted Application in Mountainous Areas</h3>
+            <p>Drones can apply treatments only where needed in Greece's mountainous agricultural areas, significantly reducing chemical usage. For example, if a drone identifies a specific area with pest infestation in a hillside orchard, it can spray only that area rather than the entire slope.</p>
+
+            <h3>Reduced Soil Compaction in Sensitive Ecosystems</h3>
+            <p>Unlike heavy sprayer equipment that can compact soil in delicate Mediterranean ecosystems, drones fly above crops without touching the ground, preserving soil structure and reducing long-term damage to Greek agricultural land.</p>
+
+            <h2>Planting and Seeding Innovations for Greek Terrain</h2>
+            
+            <p>Recent advancements have enabled drones to participate in the planting process itself across Greece's diverse landscapes:</p>
+
+            <h3>Aerial Seeding for Reforestation</h3>
+            <p>Drones can plant seeds in hard-to-reach mountainous areas or on terrain unsuitable for traditional planting equipment. This is particularly useful for reforestation projects in Northern Greece or planting cover crops in rocky soil.</p>
+
+            <h3>Precision Planting for Specialty Crops</h3>
+            <p>Advanced drone systems can plant seeds at precise intervals and depths in Greece's specialty crop areas, optimizing germination rates and reducing seed waste by up to 25% compared to traditional methods.</p>
+
+            <h2>Data Integration and Farm Management in Greek Context</h2>
+            
+            <p>The true power of drone technology for Greek agriculture lies in its ability to integrate with other farm management systems. Drone data can be combined with:</p>
+
+            <ul>
+                <li>Soil sensor data from various Greek regions for comprehensive field analysis</li>
+                <li>Mediterranean weather station information for predictive modeling</li>
+                <li>Traditional farming knowledge for optimized operations</li>
+                <li>Greek agricultural market data for informed decision-making</li>
+            </ul>
+
+            <h2>Cost Analysis and Return on Investment for Greek Farms</h2>
+            
+            <p>While the initial investment in drone technology can be significant, the return on investment is compelling for Greek farming operations:</p>
+
+            <ul>
+                <li><strong>Small family farms (5-50 acres):</strong> ROI typically within 2-3 seasons through cooperative sharing</li>
+                <li><strong>Medium farms (50-200 acres):</strong> ROI within 1-2 seasons with Greek agricultural subsidies</li>
+                <li><strong>Large agricultural cooperatives (200+ acres):</strong> ROI within first season through scaled operations</li>
+            </ul>
+
+            <p>The primary cost savings come from reduced input costs, early problem detection in high-value crops, and optimized resource allocation across Greece's varied growing conditions.</p>
+
+            <h2>Regulatory Landscape and Future Developments in Greece</h2>
+            
+            <p>As drone technology evolves, Greece's regulatory frameworks are adapting to accommodate agricultural applications:</p>
+
+            <p>Extended flight permissions for agricultural operations in rural areas, streamlined certification processes for agricultural drone pilots through Greek agricultural universities, and integration with EU agricultural technology initiatives.</p>
+
+            <p>The future of agricultural drones in Greece includes swarm technology for large-scale olive harvesting, AI-powered real-time analysis for pest detection, and integration with traditional Greek farming practices for comprehensive farm management.</p>
+
+            <h2>Getting Started with Agricultural Drones in Greece</h2>
+            
+            <p>For Greek farmers considering drone technology, we recommend starting with a phased approach:</p>
+
+            <ol>
+                <li>Begin with basic monitoring drones for olive grove and vineyard assessment</li>
+                <li>Train staff through Greek agricultural extension programs</li>
+                <li>Gradually incorporate more advanced features like targeted spraying</li>
+                <li>Integrate drone data with existing Greek farm management practices</li>
+            </ol>
+
+            <p>Many agricultural equipment dealers in Greece now offer drone packages specifically designed for Mediterranean farming conditions, complete with training and support services in Greek.</p>
+        </div>
+
+        <a href="news.html" class="back-button">
+            ← Back to Agricultural News
+        </a>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h3>About Agroboost</h3>
+                    <p>Agroboost is Greece's premier digital agricultural marketplace, connecting producers directly with consumers and businesses while preserving traditional farming values.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">fb</a>
+                        <a href="#" class="social-link">ig</a>
+                        <a href="#" class="social-link">in</a>
+                        <a href="#" class="social-link">yt</a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="s.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="marketplace.html">Marketplace</a></li>
+                        <li><a href="news.html">News & Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="services.html">Agricultural Machinery</a></li>
+                        <li><a href="services.html">Fertilizers & Protection</a></li>
+                        <li><a href="services.html">Consulting Services</a></li>
+                        <li><a href="services.html">Export Assistance</a></li>
+                        <li><a href="services.html">Training Programs</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><a href="tel:+302101234567">+30 210 123 4567</a></li>
+                        <li><a href="mailto:info@agroboost.gr">info@agroboost.gr</a></li>
+                        <li><a href="#">Agricultural Business Park<br>Athens, Greece 10445</a></li>
+                        <li><a href="contact.html">Get Directions</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Agroboost - Greek Agricultural Marketplace. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+                header.style.boxShadow = '0 5px 30px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+                header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.08)';
+            }
+        });
+
+        // Animation on scroll for article content
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.article-content h2, .article-content h3, .key-points');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        }
+
+        // Set initial state for animation
+        document.querySelectorAll('.article-content h2, .article-content h3, .key-points').forEach(element => {
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(30px)';
+            element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        });
+
+        // Add scroll event listener
+        window.addEventListener('scroll', animateOnScroll);
+        // Initial check
+        animateOnScroll();
+
+        console.log('Agroboost News Article loaded successfully!');
+    </script>
+</body>
+</html>

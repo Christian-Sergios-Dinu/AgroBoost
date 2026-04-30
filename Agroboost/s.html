@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agroboost - Greek Agricultural Marketplace</title>
+    <style>
+        :root {
+            --primary-color: #2d6a4f;
+            --secondary-color: #40916c;
+            --light-color: #d8f3dc;
+            --dark-color: #1b4332;
+            --accent-color: #f4a261;
+            --text-color: #333;
+            --light-text: #f8f9fa;
+            --border-radius: 12px;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.7;
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background-color: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo-link {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 12px;
+        }
+        
+        .site-logo {
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+        
+        .logo-link:hover .site-logo {
+            transform: scale(1.05);
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: var(--primary-color); /* Fallback for older browsers */
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+        
+        nav ul li a:hover {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--light-color) 0%, #b7e4c7 100%);
+            padding: 140px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+        
+        .hero-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            position: relative;
+        }
+        
+        .hero-image {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .hero-image:hover {
+            transform: scale(1.02);
+        }
+        
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+        
+        .hero-image:hover img {
+            transform: scale(1.1);
+        }
+        
+        .hero-content h1 {
+            font-size: 3.5rem;
+            color: var(--dark-color);
+            margin-bottom: 25px;
+            line-height: 1.1;
+            font-weight: 800;
+        }
+        
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            color: #444;
+            opacity: 0.9;
+        }
+        
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(45, 106, 79, 0.3);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(45, 106, 79, 0.4);
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 120px 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+        
+        .section-header h2 {
+            font-size: 3rem;
+            color: var(--dark-color);
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+        
+        .section-header p {
+            max-width: 600px;
+            margin: 0 auto;
+            color: #666;
+            font-size: 1.2rem;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 20px;
+            padding: 50px 40px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .feature-icon {
+            font-size: 4rem;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: var(--primary-color); /* Fallback */
+            display: inline-block;
+            transition: var(--transition);
+        }
+        
+        .feature-card:hover .feature-icon {
+            transform: scale(1.2) rotate(10deg);
+        }
+        
+        .feature-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+            font-weight: 700;
+        }
+        
+        .feature-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+        
+        /* Products Section */
+        .products-preview {
+            padding: 120px 0;
+            background: white;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .product-image {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, var(--accent-color), #e76f51);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        
+        .product-content {
+            padding: 30px;
+        }
+        
+        .product-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+            font-weight: 700;
+        }
+        
+        .product-origin {
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .product-content p {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .product-price {
+            font-weight: 800;
+            color: var(--primary-color);
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+        }
+        
+        .product-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            width: 100%;
+            text-align: center;
+        }
+        
+        .product-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(64, 145, 108, 0.3);
+        }
+        
+        /* Services Section */
+        .services-preview {
+            padding: 120px 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            border-left: 5px solid var(--primary-color);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .service-icon {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            color: var(--primary-color);
+            transition: var(--transition);
+        }
+        
+        .service-card:hover .service-icon {
+            transform: scale(1.2);
+        }
+        
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+            font-weight: 700;
+        }
+        
+        .service-card p {
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        
+        .service-features {
+            text-align: left;
+            margin-bottom: 25px;
+        }
+        
+        .service-features li {
+            margin-bottom: 8px;
+            color: #555;
+            padding-left: 10px;
+        }
+        
+        /* Marketplace Section */
+        .marketplace-preview {
+            padding: 120px 0;
+            background: white;
+        }
+        
+        .marketplace-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .marketplace-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .marketplace-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .marketplace-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .marketplace-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .marketplace-card:hover .marketplace-image img {
+            transform: scale(1.1);
+        }
+        
+        .marketplace-content {
+            padding: 30px;
+        }
+        
+        .marketplace-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+            font-weight: 700;
+        }
+        
+        .marketplace-content p {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .marketplace-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            width: 100%;
+            text-align: center;
+        }
+        
+        .marketplace-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(45, 106, 79, 0.3);
+        }
+        
+        /* News Section */
+        .news-preview {
+            padding: 120px 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+        
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+        
+        .news-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .news-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .news-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .news-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .news-card:hover .news-image img {
+            transform: scale(1.1);
+        }
+        
+        .news-content {
+            padding: 30px;
+        }
+        
+        .news-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+            font-weight: 700;
+            line-height: 1.4;
+        }
+        
+        .news-meta {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: #666;
+            gap: 15px;
+        }
+        
+        .news-content p {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .read-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .read-more:hover {
+            gap: 12px;
+            color: var(--secondary-color);
+        }
+        
+        /* Stats Section */
+        .stats-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: white;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+        
+        .stat-item {
+            padding: 40px 20px;
+        }
+        
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #ffffff, var(--light-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: white; /* Fallback */
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 600;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 140px 0;
+            background: linear-gradient(135deg, var(--light-color) 0%, #b7e4c7 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+        
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .cta-content h2 {
+            font-size: 3.2rem;
+            margin-bottom: 25px;
+            color: var(--dark-color);
+            font-weight: 800;
+        }
+        
+        .cta-content p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            color: #444;
+            opacity: 0.9;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .cta-button.secondary {
+            background: transparent;
+            color: var(--primary-color);
+            border: 3px solid var(--primary-color);
+        }
+        
+        .cta-button.secondary:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--dark-color), #0d2c1a);
+            color: white;
+            padding: 80px 0 30px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            color: var(--light-color);
+            font-weight: 700;
+        }
+        
+        .footer-column p {
+            color: #ccc;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .social-link:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+        
+        .modal h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .modal p {
+            margin-bottom: 30px;
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .modal-close {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .modal-close:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+        
+        /* Social Icons */
+        .social-icon {
+            font-size: 1.2rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero-columns {
+                grid-template-columns: 1fr;
+                gap: 60px;
+                text-align: center;
+            }
+            
+            .hero-image {
+                max-width: 600px;
+                margin: 0 auto;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+            
+            .section-header h2 {
+                font-size: 2.5rem;
+            }
+            
+            .features-grid,
+            .services-grid,
+            .marketplace-grid,
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cta-button {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <!-- WordPress Logo -->
+            <a href="s.html" class="logo-link">
+                <img src="https://christiandinu46-xqwkv.wordpress.com/wp-content/uploads/2025/10/site_logo_bsky.png" 
+                     alt="Agroboost - Agricultural Marketplace" 
+                     width="52" height="52"
+                     class="site-logo">
+                <div class="logo-text">Agroboost</div>
+            </a>
+            
+            <nav>
+                <ul>
+                    <li><a href="s.html">Home</a></li>
+                    <li><a href="products.html">Our Products</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="marketplace.html">Marketplace</a></li>
+                    <li><a href="news.html">News</a></li>
+                    <li><a href="aboutus.html">About us</a></li>
+                    <li><a href="careers.html">Careers</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-columns">
+                <div class="hero-content">
+                    <h1>Connecting Greek Agriculture with the Digital World</h1>
+                    <p>Agroboost serves as your comprehensive digital marketplace where producers, farmers, and agricultural businesses can showcase and offer their products or services directly to consumers and professionals across Greece and beyond.</p>
+                    <a href="#features" class="cta-button">
+                        Explore Agroboost
+                        <span>→</span>
+                    </a>
+                </div>
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Modern Greek Agriculture">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose Agroboost?</h2>
+                <p>We're revolutionizing Greek agriculture through technology, transparency, and tradition</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🌱</div>
+                    <h3>Direct Producer Connection</h3>
+                    <p>Connect directly with Greek farmers and producers without intermediaries. Ensure fair prices and authentic products straight from the source.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🚜</div>
+                    <h3>Complete Agricultural Ecosystem</h3>
+                    <p>From fresh produce to machinery and consulting services - everything you need for modern farming in one platform.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">💚</div>
+                    <h3>Sustainable & Traditional</h3>
+                    <p>We champion sustainable farming practices while preserving Greece's rich agricultural heritage and traditional methods.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-preview">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured Greek Products</h2>
+                <p>Discover authentic Greek agricultural products directly from local producers</p>
+            </div>
+            
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="aceite-de-oliva.jpeg" alt="Extra Virgin Olive Oil">
+                        <div class="product-badge">Premium</div>
+                    </div>
+                    <div class="product-content">
+                        <h3>Extra Virgin Olive Oil</h3>
+                        <div class="product-origin">Kalamata, Peloponnese</div>
+                        <p>Cold-pressed extra virgin olive oil from century-old olive trees. Rich in flavor and antioxidants with PDO certification.</p>
+                        <div class="product-price">€12.50 / liter</div>
+                        <a href="products.html" class="product-button">View Product</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="thimarisio-meli.jpeg" alt="Thyme Honey">
+                        <div class="product-badge">Organic</div>
+                    </div>
+                    <div class="product-content">
+                        <h3>Thyme Honey</h3>
+                        <div class="product-origin">Mount Hymettus, Attica</div>
+                        <p>Pure thyme honey with distinctive aroma and therapeutic properties from wild thyme fields. Rich in antioxidants.</p>
+                        <div class="product-price">€9.50 / 500g</div>
+                        <a href="products.html" class="product-button">View Product</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="nemeajpg.jpg" alt="Premium Wine">
+                        <div class="product-badge">Award Winning</div>
+                    </div>
+                    <div class="product-content">
+                        <h3>Nemea Red Wine</h3>
+                        <div class="product-origin">Nemea, Peloponnese</div>
+                        <p>Aged Agiorgitiko red wine with rich bouquet and smooth taste from famous Nemea vineyards. Perfectly balanced.</p>
+                        <div class="product-price">€18.50 / bottle</div>
+                        <a href="products.html" class="product-button">View Product</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-preview">
+        <div class="container">
+            <div class="section-header">
+                <h2>Agricultural Services</h2>
+                <p>Comprehensive solutions to support Greek farmers and agricultural businesses</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🚜</div>
+                    <h3>Agricultural Machinery</h3>
+                    <p>Rental and sales of modern agricultural equipment for all farming needs across Greece.</p>
+                    <ul class="service-features">
+                        <li>• Tractors & Harvesters</li>
+                        <li>• Irrigation Systems</li>
+                        <li>• Planting Equipment</li>
+                        <li>• Maintenance Services</li>
+                    </ul>
+                    <a href="services.html" class="product-button">Explore Services</a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">🌿</div>
+                    <h3>Fertilizers & Plant Protection</h3>
+                    <p>Organic and conventional solutions for healthy crops and maximum yield.</p>
+                    <ul class="service-features">
+                        <li>• Organic Fertilizers</li>
+                        <li>• Soil Analysis</li>
+                        <li>• Pest Control Solutions</li>
+                        <li>• Crop Nutrition Plans</li>
+                    </ul>
+                    <a href="services.html" class="product-button">Explore Services</a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">👨‍🌾</div>
+                    <h3>Agricultural Consulting</h3>
+                    <p>Expert advice from agricultural engineers to optimize your farming operations.</p>
+                    <ul class="service-features">
+                        <li>• Crop Planning</li>
+                        <li>• Soil Management</li>
+                        <li>• Irrigation Optimization</li>
+                        <li>• Problem Diagnosis</li>
+                    </ul>
+                    <a href="services.html" class="product-button">Explore Services</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marketplace Section -->
+    <section class="marketplace-preview">
+        <div class="container">
+            <div class="section-header">
+                <h2>Equipment Marketplace</h2>
+                <p>Find the perfect machinery and tools for your farming operations</p>
+            </div>
+            
+            <div class="marketplace-grid">
+                <div class="marketplace-card">
+                    <div class="marketplace-image">
+                        <img src="What-are-the-different-types-of-tractor-used-in-agriculture-.jpg" alt="Tractors">
+                    </div>
+                    <div class="marketplace-content">
+                        <h3>Tractors & Heavy Machinery</h3>
+                        <p>Powerful tractors and heavy machinery for all your farming operations. New and used options available from trusted suppliers.</p>
+                        <a href="marketplace.html" class="marketplace-button">Browse Equipment</a>
+                    </div>
+                </div>
+                
+                <div class="marketplace-card">
+                    <div class="marketplace-image">
+                        <img src="iStock_000010933844_1950.jpg" alt="Irrigation Systems">
+                    </div>
+                    <div class="marketplace-content">
+                        <h3>Irrigation Systems</h3>
+                        <p>Efficient water management solutions including drip irrigation, sprinklers, and pumping systems for optimal crop growth.</p>
+                        <a href="marketplace.html" class="marketplace-button">Browse Equipment</a>
+                    </div>
+                </div>
+                
+                <div class="marketplace-card">
+                    <div class="marketplace-image">
+                        <img src="industrial-equipment-in-agriculture.jpg" alt="Harvesting Equipment">
+                    </div>
+                    <div class="marketplace-content">
+                        <h3>Harvesting Equipment</h3>
+                        <p>Combine harvesters, fruit pickers, and specialized equipment for efficient crop collection and processing.</p>
+                        <a href="marketplace.html" class="marketplace-button">Browse Equipment</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section class="news-preview">
+        <div class="container">
+            <div class="section-header">
+                <h2>Agricultural News & Insights</h2>
+                <p>Stay informed with the latest trends and developments in Greek agriculture</p>
+            </div>
+            
+            <div class="news-grid">
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Sustainable Farming">
+                    </div>
+                    <div class="news-content">
+                        <h3>New Sustainable Farming Practices for 2025</h3>
+                        <div class="news-meta">
+                            <span>October 15, 2025</span>
+                            <span>Agriculture</span>
+                        </div>
+                        <p>Discover the latest sustainable farming techniques that are revolutionizing the agricultural industry while protecting our environment.</p>
+                        <a href="news.html" class="read-more">Read More →</a>
+                    </div>
+                </div>
+                
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Drone Technology">
+                    </div>
+                    <div class="news-content">
+                        <h3>How Drone Technology is Changing Modern Farming</h3>
+                        <div class="news-meta">
+                            <span>October 10, 2025</span>
+                            <span>Technology</span>
+                        </div>
+                        <p>Explore how agricultural drones are revolutionizing crop monitoring, spraying, and data collection for precision farming.</p>
+                        <a href="news.html" class="read-more">Read More →</a>
+                    </div>
+                </div>
+                
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Greek Exports">
+                    </div>
+                    <div class="news-content">
+                        <h3>Greek Agricultural Exports Reach Record High</h3>
+                        <div class="news-meta">
+                            <span>October 5, 2025</span>
+                            <span>Economy</span>
+                        </div>
+                        <p>Greek agricultural products are gaining international recognition with exports reaching unprecedented levels in 2025.</p>
+                        <a href="news.html" class="read-more">Read More →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">200+</div>
+                    <div class="stat-label">Greek Producers</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">Products Listed</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">85%</div>
+                    <div class="stat-label">Customer Satisfaction</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">12+</div>
+                    <div class="stat-label">Greek Regions</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Join the Agricultural Revolution</h2>
+                <p>Whether you're a producer looking to reach more customers or a buyer seeking authentic Greek products, Agroboost is your gateway to success.</p>
+                <div class="cta-buttons">
+                    <a href="#" class="cta-button" id="start-selling-btn">Start Selling Today</a>
+                    <a href="products.html" class="cta-button secondary">Browse Products</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h3>About Agroboost</h3>
+                    <p>Agroboost is Greece's premier digital agricultural marketplace, connecting producers directly with consumers and businesses while preserving traditional farming values.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">fb</a>
+                        <a href="#" class="social-link">ig</a>
+                        <a href="#" class="social-link">in</a>
+                        <a href="#" class="social-link">yt</a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="s.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="marketplace.html">Marketplace</a></li>
+                        <li><a href="news.html">News & Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="services.html">Agricultural Machinery</a></li>
+                        <li><a href="services.html">Fertilizers & Protection</a></li>
+                        <li><a href="services.html">Consulting Services</a></li>
+                        <li><a href="services.html">Export Assistance</a></li>
+                        <li><a href="services.html">Training Programs</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><a href="tel:+302101234567">+30 210 123 4567</a></li>
+                        <li><a href="mailto:info@agroboost.gr">info@agroboost.gr</a></li>
+                        <li><a href="#">Agricultural Business Park<br>Athens, Greece 10445</a></li>
+                        <li><a href="contact.html">Get Directions</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Agroboost - Greek Agricultural Marketplace. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal for under development message -->
+    <div class="modal" id="development-modal">
+        <div class="modal-content">
+            <h3>Page Under Development</h3>
+            <p>We're working hard to bring you the best experience. The registration page will be available soon!</p>
+            <button class="modal-close" id="modal-close">Got it!</button>
+        </div>
+    </div>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+                header.style.boxShadow = '0 5px 30px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+                header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.08)';
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animation on scroll
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.feature-card, .product-card, .service-card, .news-card');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        }
+
+        // Set initial state for animation
+        document.querySelectorAll('.feature-card, .product-card, .service-card, .news-card').forEach(element => {
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(30px)';
+            element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        });
+
+        // Add scroll event listener
+        window.addEventListener('scroll', animateOnScroll);
+        // Initial check
+        animateOnScroll();
+
+        // Product counter animation
+        function animateCounter(element, target, duration) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            const timer = setInterval(() => {
+                start += increment;
+                element.textContent = Math.floor(start) + '+';
+                if (start >= target) {
+                    element.textContent = target + '+';
+                    clearInterval(timer);
+                }
+            }, 16);
+        }
+
+        // Initialize counters when stats section is in view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const stats = document.querySelectorAll('.stat-number');
+                    stats.forEach(stat => {
+                        const target = parseInt(stat.textContent);
+                        animateCounter(stat, target, 2000);
+                    });
+                    observer.disconnect();
+                }
+            });
+        });
+
+        observer.observe(document.querySelector('.stats-section'));
+
+        // Modal functionality for "Start Selling Today" button
+        const startSellingBtn = document.getElementById('start-selling-btn');
+        const modal = document.getElementById('development-modal');
+        const modalClose = document.getElementById('modal-close');
+        
+        startSellingBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            modal.style.display = 'flex';
+        });
+        
+        modalClose.addEventListener('click', function() {
+            modal.style.display = 'none';
+        });
+        
+        // Close modal when clicking outside the content
+        window.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        console.log('Agroboost website loaded successfully!');
+    </script>
+</body>
+</html>

@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Rise of Organic Farming in Greece: Market Opportunities - Agroboost</title>
+    <style>
+        :root {
+            --primary-color: #2d6a4f;
+            --secondary-color: #40916c;
+            --light-color: #d8f3dc;
+            --dark-color: #1b4332;
+            --accent-color: #f4a261;
+            --text-color: #333;
+            --light-text: #f8f9fa;
+            --border-radius: 12px;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.7;
+            color: var(--text-color);
+            background-color: #f8f9fa;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background-color: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo-link {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 12px;
+        }
+        
+        .site-logo {
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+        
+        .logo-link:hover .site-logo {
+            transform: scale(1.05);
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: var(--primary-color);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+        
+        nav ul li a:hover {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* Article Hero */
+        .article-hero {
+            background: linear-gradient(135deg, var(--light-color) 0%, #b7e4c7 100%);
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .article-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+        
+        .article-hero-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .article-hero h1 {
+            font-size: 3.5rem;
+            color: var(--dark-color);
+            margin-bottom: 25px;
+            line-height: 1.1;
+            font-weight: 800;
+        }
+        
+        .article-meta {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            color: #444;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .article-meta span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+        
+        .featured-image {
+            margin: 50px 0;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .featured-image:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .featured-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+        
+        .featured-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Article Content */
+        .article-content {
+            background: white;
+            padding: 60px 50px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            margin: 60px 0;
+            position: relative;
+        }
+        
+        .article-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 20px 20px 0 0;
+        }
+        
+        .article-content h2 {
+            color: var(--dark-color);
+            margin: 40px 0 20px;
+            font-size: 2.2rem;
+            font-weight: 800;
+            line-height: 1.3;
+        }
+        
+        .article-content h2:first-child {
+            margin-top: 0;
+        }
+        
+        .article-content h3 {
+            color: var(--primary-color);
+            margin: 30px 0 15px;
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+        
+        .article-content p {
+            margin-bottom: 25px;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #555;
+        }
+        
+        .article-content ul, .article-content ol {
+            margin: 25px 0;
+            padding-left: 30px;
+        }
+        
+        .article-content li {
+            margin-bottom: 12px;
+            font-size: 1.2rem;
+            line-height: 1.7;
+            color: #555;
+        }
+        
+        .key-points {
+            background: linear-gradient(135deg, var(--light-color), #b7e4c7);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            margin: 40px 0;
+            border-left: 5px solid var(--primary-color);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .key-points::before {
+            content: '🌿';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            opacity: 0.2;
+        }
+        
+        .key-points h3 {
+            color: var(--dark-color);
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .key-points ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        
+        .key-points li {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            position: relative;
+        }
+        
+        .key-points li::before {
+            content: '✓';
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        /* Market Table */
+        .market-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .market-table th, .market-table td {
+            padding: 15px 20px;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .market-table th {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        
+        .market-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .market-table tr:hover {
+            background-color: var(--light-color);
+        }
+        
+        .premium-price {
+            color: #27ae60;
+            font-weight: 700;
+        }
+        
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(45, 106, 79, 0.3);
+            margin: 40px 0;
+        }
+        
+        .back-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(45, 106, 79, 0.4);
+        }
+        
+        .article-tags {
+            display: flex;
+            gap: 10px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .tag {
+            background: var(--light-color);
+            color: var(--primary-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .tag:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--dark-color), #0d2c1a);
+            color: white;
+            padding: 80px 0 30px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            color: var(--light-color);
+            font-weight: 700;
+        }
+        
+        .footer-column p {
+            color: #ccc;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .social-link:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .article-hero h1 {
+                font-size: 3rem;
+            }
+            
+            .article-content {
+                padding: 50px 40px;
+            }
+            
+            .market-table {
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .article-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .article-hero {
+                padding: 100px 0 60px;
+            }
+            
+            .article-meta {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .article-content {
+                padding: 40px 30px;
+                margin: 40px 0;
+            }
+            
+            .article-content h2 {
+                font-size: 1.8rem;
+            }
+            
+            .article-content h3 {
+                font-size: 1.4rem;
+            }
+            
+            .article-content p, .article-content li {
+                font-size: 1.1rem;
+            }
+            
+            .key-points {
+                padding: 30px 25px;
+            }
+            
+            .market-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <!-- WordPress Logo -->
+            <a href="s.html" class="logo-link">
+                <img src="https://christiandinu46-xqwkv.wordpress.com/wp-content/uploads/2025/10/site_logo_bsky.png" 
+                     alt="Agroboost - Agricultural Marketplace" 
+                     width="52" height="52"
+                     class="site-logo">
+                <div class="logo-text">Agroboost</div>
+            </a>
+            
+            <nav>
+                <ul>
+                    <li><a href="s.html">Home</a></li>
+                    <li><a href="products.html">Our Products</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="marketplace.html">Marketplace</a></li>
+                    <li><a href="news.html">News</a></li>
+                    <li><a href="aboutus.html">About us</a></li>
+                    <li><a href="careers.html">Careers</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Article Hero -->
+    <section class="article-hero">
+        <div class="container">
+            <div class="article-hero-content">
+                <h1>The Rise of Organic Farming in Greece: Market Opportunities</h1>
+                <div class="article-meta">
+                    <span>📅 Published: September 28, 2025</span>
+                    <span>🏷️ Category: Organic Farming</span>
+                    <span>👨‍💼 Author: Sophia Papadopoulos</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="featured-image">
+            <img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Organic farming practices in Greece">
+        </div>
+
+        <div class="article-tags">
+            <span class="tag">Organic Farming</span>
+            <span class="tag">Greek Agriculture</span>
+            <span class="tag">Market Opportunities</span>
+            <span class="tag">Sustainable Farming</span>
+            <span class="tag">EU Certification</span>
+        </div>
+
+        <a href="news.html" class="back-button">
+            ← Back to Agricultural News
+        </a>
+
+        <div class="article-content">
+            <h2>The Greek Organic Revolution: Understanding Local Market Dynamics</h2>
+            
+            <p>Organic farming in Greece has evolved from traditional practices to a modern agricultural movement, driven by growing consumer awareness, EU environmental policies, and premium export opportunities. The Greek organic food market is projected to reach €2.1 billion by 2028, creating significant opportunities for farmers who understand how to navigate this evolving landscape within the Mediterranean context.</p>
+
+            <div class="key-points">
+                <h3>Greek Organic Market Growth Drivers</h3>
+                <ul>
+                    <li>Greek consumer health awareness increased by 60% since 2020</li>
+                    <li>Organic premium prices average 25-60% above conventional in Greek markets</li>
+                    <li>Export expansion: 75% of Greek organic production goes to EU markets</li>
+                    <li>EU CAP support programs specifically for Greek organic transition</li>
+                </ul>
+            </div>
+
+            <h2>Greek Organic Market Size and Growth Projections</h2>
+            
+            <p>The Greek organic sector continues to outpace conventional agriculture in growth rates, particularly in traditional Mediterranean products. Key market indicators include:</p>
+
+            <table class="market-table">
+                <thead>
+                    <tr>
+                        <th>Greek Product Category</th>
+                        <th>Market Size (2025)</th>
+                        <th>Growth Rate</th>
+                        <th>Price Premium</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Organic Olive Oil</td>
+                        <td>€680M</td>
+                        <td>15.2% annually</td>
+                        <td class="premium-price">40-70%</td>
+                    </tr>
+                    <tr>
+                        <td>Organic Feta & Dairy</td>
+                        <td>€420M</td>
+                        <td>12.8% annually</td>
+                        <td class="premium-price">35-60%</td>
+                    </tr>
+                    <tr>
+                        <td>Organic Wine</td>
+                        <td>€310M</td>
+                        <td>18.5% annually</td>
+                        <td class="premium-price">50-80%</td>
+                    </tr>
+                    <tr>
+                        <td>Organic Honey</td>
+                        <td>€180M</td>
+                        <td>14.3% annually</td>
+                        <td class="premium-price">45-75%</td>
+                    </tr>
+                    <tr>
+                        <td>Organic Citrus & Fruits</td>
+                        <td>€520M</td>
+                        <td>11.7% annually</td>
+                        <td class="premium-price">30-55%</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>EU Organic Certification Process for Greek Farmers</h2>
+            
+            <p>Transitioning to organic certification in Greece requires careful planning and adherence to specific EU standards:</p>
+
+            <h3>Greek Transition Period Requirements</h3>
+            <p>EU organic programs require a 3-year transition period where land must be managed organically before certification. Greek farmers receive special support during this challenging period through national agricultural programs.</p>
+
+            <h3>Greek Documentation and Record Keeping</h3>
+            <p>Organic certification requires meticulous Greek-language record-keeping of all inputs, practices, and sales. Farmers must maintain records for EU inspection and Greek agricultural ministry requirements.</p>
+
+            <h3>Mediterranean-Specific Allowed Inputs</h3>
+            <p>Understanding which inputs are permitted under EU organic standards for Mediterranean crops is crucial. Traditional Greek methods often align well with organic requirements.</p>
+
+            <h2>Financial Considerations for Greek Organic Farmers</h2>
+            
+            <p>While organic farming offers premium prices, Greek farmers face different cost structures and investment requirements:</p>
+
+            <h3>Greek Transition Costs</h3>
+            <p>Farmers should budget for EU certification fees, Greek consultant services, and potential yield reductions during transition. Total costs typically range from €3,000 to €15,000 depending on farm size and location.</p>
+
+            <h3>Greek Operating Cost Differences</h3>
+            <p>Organic operations in Greece often have different cost structures compared to conventional farming:</p>
+
+            <ul>
+                <li><strong>Labor:</strong> 20-30% higher in Greek organic systems due to traditional methods</li>
+                <li><strong>Fertilizers:</strong> 40-60% lower costs with Greek olive pomace and local compost</li>
+                <li><strong>Pest Control:</strong> Similar costs using traditional Greek plant-based methods</li>
+                <li><strong>Water Management:</strong> 15-25% higher investment in efficient irrigation</li>
+            </ul>
+
+            <h2>Marketing Greek Organic Products</h2>
+            
+            <p>Successful Greek organic farmers develop diverse marketing strategies leveraging Mediterranean heritage:</p>
+
+            <h3>Greek Export Channels</h3>
+            <p>Germany, UK, and Scandinavian markets pay premium prices for authentic Greek organic products. Building relationships with EU organic importers is essential.</p>
+
+            <h3>Greek Domestic Markets</h3>
+            <p>Athenian supermarkets, specialty stores, and tourist markets offer growing opportunities for Greek organic products at premium prices.</p>
+
+            <h3>Value-Added Greek Products</h3>
+            <p>Processing organic products into traditional Greek items (organic olive oil soap, preserved foods, herb blends) significantly increases revenue per acre.</p>
+
+            <h2>Greek Consumer Trends and Preferences</h2>
+            
+            <p>Understanding Greek and international consumer motivations is essential for successful organic marketing:</p>
+
+            <div class="key-points">
+                <h3>Why Consumers Choose Greek Organic</h3>
+                <ul>
+                    <li><strong>Authenticity:</strong> 72% associate Greek organic with traditional quality</li>
+                    <li><strong>Health Benefits:</strong> 65% cite Mediterranean diet health advantages</li>
+                    <li><strong>Environmental Values:</strong> 58% choose Greek organic for sustainability</li>
+                    <li><strong>Taste Superiority:</strong> 45% believe Greek organic tastes better</li>
+                </ul>
+            </div>
+
+            <h2>EU and Greek Government Support Programs</h2>
+            
+            <p>Various EU and Greek programs support organic transition and production:</p>
+
+            <ul>
+                <li><strong>EU CAP Organic Measures:</strong> Special payments for Greek organic farmers</li>
+                <li><strong>Greek Organic Certification Support:</strong> Covers 75% of certification costs</li>
+                <li><strong>Young Farmer Programs:</strong> Extra support for new Greek organic farmers</li>
+                <li><strong>Greek Research Programs:</strong> Funding for organic production research at Greek universities</li>
+            </ul>
+
+            <h2>Challenges and Mediterranean Risk Management</h2>
+            
+            <p>Organic farming in Greece presents unique challenges that require careful management:</p>
+
+            <h3>Mediterranean Pest Pressure</h3>
+            <p>Without synthetic pesticides, Greek organic farmers must rely on traditional methods, crop rotation, and biological controls suited to Mediterranean climate.</p>
+
+            <h3>Water Management in Greek Conditions</h3>
+            <p>Efficient irrigation, drought-resistant varieties, and traditional water conservation methods are essential for organic success in Greece's dry climate.</p>
+
+            <h3>Greek Market Volatility</h3>
+            <p>While organic premiums are generally stable, understanding seasonal EU market demands helps Greek farmers manage price risks.</p>
+
+            <h2>Greek Organic Success Stories</h2>
+            
+            <p>Several Greek farming operations have successfully transitioned to organic production:</p>
+
+            <h3>Peloponnese Organic Olive Grove</h3>
+            <p>This 200-acre operation in Kalamata transitioned over 3 years and now achieves 45% higher net income through organic premiums and EU export contracts.</p>
+
+            <h3>Crete Organic Vineyard</h3>
+            <p>A family operation combining organic wine production with agritourism, creating multiple revenue streams while preserving traditional methods.</p>
+
+            <h2>Future Outlook for Greek Organic Farming</h2>
+            
+            <p>The Greek organic sector continues to evolve with several promising developments:</p>
+
+            <ul>
+                <li><strong>EU Green Deal:</strong> New standards favoring Greek organic practices</li>
+                <li><strong>Technology Integration:</strong> Greek-developed apps for organic management</li>
+                <li><strong>Export Expansion:</strong> Growing Asian demand for Mediterranean organic products</li>
+                <li><strong>Climate Resilience:</strong> Greek organic methods gaining recognition for drought resistance</li>
+            </ul>
+
+            <h2>Getting Started: Practical Steps for Greek Farmers</h2>
+            
+            <p>For Greek farmers considering organic transition, we recommend:</p>
+
+            <ol>
+                <li>Research EU market demands for specific Greek products</li>
+                <li>Develop a 3-5 year transition plan with Greek agricultural advisors</li>
+                <li>Connect with successful Greek organic farmers for mentorship</li>
+                <li>Start with high-value traditional Greek products</li>
+                <li>Build relationships with EU organic buyers before full transition</li>
+                <li>Utilize Greek agricultural extension services and EU programs</li>
+            </ol>
+
+            <p>The Greek organic market offers significant opportunities for farmers who leverage traditional knowledge while meeting modern EU standards, creating a sustainable future for Greek agriculture.</p>
+        </div>
+
+        <a href="news.html" class="back-button">
+            ← Back to Agricultural News
+        </a>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h3>About Agroboost</h3>
+                    <p>Agroboost is Greece's premier digital agricultural marketplace, connecting producers directly with consumers and businesses while preserving traditional farming values.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">fb</a>
+                        <a href="#" class="social-link">ig</a>
+                        <a href="#" class="social-link">in</a>
+                        <a href="#" class="social-link">yt</a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="s.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="marketplace.html">Marketplace</a></li>
+                        <li><a href="news.html">News & Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="services.html">Agricultural Machinery</a></li>
+                        <li><a href="services.html">Fertilizers & Protection</a></li>
+                        <li><a href="services.html">Consulting Services</a></li>
+                        <li><a href="services.html">Export Assistance</a></li>
+                        <li><a href="services.html">Training Programs</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><a href="tel:+302101234567">+30 210 123 4567</a></li>
+                        <li><a href="mailto:info@agroboost.gr">info@agroboost.gr</a></li>
+                        <li><a href="#">Agricultural Business Park<br>Athens, Greece 10445</a></li>
+                        <li><a href="contact.html">Get Directions</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Agroboost - Greek Agricultural Marketplace. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+                header.style.boxShadow = '0 5px 30px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+                header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.08)';
+            }
+        });
+
+        // Animation on scroll for article content
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.article-content h2, .article-content h3, .key-points, .market-table');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        }
+
+        // Set initial state for animation
+        document.querySelectorAll('.article-content h2, .article-content h3, .key-points, .market-table').forEach(element => {
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(30px)';
+            element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        });
+
+        // Add scroll event listener
+        window.addEventListener('scroll', animateOnScroll);
+        // Initial check
+        animateOnScroll();
+
+        console.log('Agroboost Organic Farming Article loaded successfully!');
+    </script>
+</body>
+</html>

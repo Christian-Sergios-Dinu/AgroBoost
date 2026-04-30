@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agricultural Equipment Marketplace - Agroboost</title>
+    <style>
+        :root {
+            --primary-color: #2d6a4f;
+            --secondary-color: #40916c;
+            --light-color: #d8f3dc;
+            --dark-color: #1b4332;
+            --accent-color: #f4a261;
+            --text-color: #333;
+            --light-text: #f8f9fa;
+            --border-radius: 12px;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.7;
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background-color: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo-link {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 12px;
+        }
+        
+        .site-logo {
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+        
+        .logo-link:hover .site-logo {
+            transform: scale(1.05);
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: var(--primary-color);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+        
+        nav ul li a:hover {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* Cart Icon */
+        .cart-icon {
+            position: relative;
+            margin-left: 20px;
+            cursor: pointer;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent-color);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        
+        /* Add Item Button */
+        .add-item-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--accent-color), #e76f51);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(244, 162, 97, 0.3);
+            margin-left: 15px;
+        }
+        
+        .add-item-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(244, 162, 97, 0.4);
+        }
+        
+        /* Hero Section */
+        .marketplace-hero {
+            background: linear-gradient(135deg, var(--light-color) 0%, #b7e4c7 100%);
+            padding: 140px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .marketplace-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+        
+        .marketplace-hero-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .marketplace-hero h1 {
+            font-size: 3.5rem;
+            color: var(--dark-color);
+            margin-bottom: 25px;
+            line-height: 1.1;
+            font-weight: 800;
+        }
+        
+        .marketplace-hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            color: #444;
+            opacity: 0.9;
+        }
+        
+        /* Filters and Search */
+        .marketplace-filters {
+            background: white;
+            padding: 40px 0;
+            box-shadow: var(--shadow);
+            margin: 40px 0;
+            border-radius: var(--border-radius);
+        }
+        
+        .filters-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .search-box {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e9ecef;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .search-box input:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.1);
+        }
+        
+        .category-filter select, .price-filter select {
+            padding: 15px 20px;
+            border: 2px solid #e9ecef;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            background: white;
+            transition: var(--transition);
+        }
+        
+        .category-filter select:focus, .price-filter select:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.1);
+        }
+        
+        /* Products Section */
+        .products-section {
+            padding: 120px 0;
+            background: white;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+        
+        .section-header h2 {
+            font-size: 3rem;
+            color: var(--dark-color);
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+        
+        .section-header p {
+            max-width: 600px;
+            margin: 0 auto;
+            color: #666;
+            font-size: 1.2rem;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .product-image {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, var(--accent-color), #e76f51);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        
+        .discount-badge {
+            background: #e74c3c;
+            left: 20px;
+            right: auto;
+        }
+        
+        .user-added-badge {
+            background: var(--primary-color);
+            top: 20px;
+            left: 20px;
+            right: auto;
+        }
+        
+        .product-content {
+            padding: 30px;
+            position: relative;
+        }
+        
+        .product-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+            font-weight: 700;
+        }
+        
+        .product-category {
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+        
+        .product-content p {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .product-price {
+            font-weight: 800;
+            color: var(--primary-color);
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+        }
+        
+        .original-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+        
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .product-rating {
+            color: #ffc107;
+            font-weight: 600;
+        }
+        
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .quantity-label {
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        .quantity-input {
+            width: 100px;
+            padding: 8px 12px;
+            border: 2px solid #e9ecef;
+            border-radius: var(--border-radius);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .quantity-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.1);
+        }
+        
+        .product-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            justify-content: center;
+            font-size: 1rem;
+        }
+        
+        .product-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(64, 145, 108, 0.3);
+        }
+        
+        .delete-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #dc3545;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            justify-content: center;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+        
+        .delete-button:hover {
+            background: #c82333;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(220, 53, 69, 0.3);
+        }
+        
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .cart-sidebar.active {
+            right: 0;
+        }
+        
+        .cart-header {
+            padding: 25px;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .cart-header h3 {
+            font-size: 1.4rem;
+            color: var(--dark-color);
+            font-weight: 700;
+        }
+        
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+            transition: var(--transition);
+        }
+        
+        .close-cart:hover {
+            color: var(--primary-color);
+            transform: rotate(90deg);
+        }
+        
+        .cart-items {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .cart-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            border-radius: var(--border-radius);
+            object-fit: cover;
+        }
+        
+        .cart-item-details {
+            flex: 1;
+        }
+        
+        .cart-item-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--dark-color);
+        }
+        
+        .cart-item-price {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .cart-item-quantity {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .remove-item {
+            background: none;
+            border: none;
+            color: #dc3545;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+        
+        .remove-item:hover {
+            transform: scale(1.2);
+        }
+        
+        .cart-footer {
+            padding: 25px;
+            border-top: 1px solid #e9ecef;
+            background: #f8f9fa;
+        }
+        
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--dark-color);
+        }
+        
+        .checkout-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            justify-content: center;
+            font-size: 1rem;
+        }
+        
+        .checkout-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(64, 145, 108, 0.3);
+        }
+        
+        .empty-cart {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+        }
+        
+        .empty-cart-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+        
+        /* Add Item Modal - FIXED VERSION */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            max-height: 90vh;
+            overflow: hidden;
+        }
+        
+        .modal-header {
+            padding: 25px 30px 15px;
+            border-bottom: 1px solid #e9ecef;
+            flex-shrink: 0;
+        }
+        
+        .modal-header h3 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            text-align: center;
+            margin: 0;
+        }
+        
+        .modal-body {
+            padding: 20px 30px;
+            overflow-y: auto;
+            flex: 1;
+        }
+        
+        .modal-footer {
+            padding: 20px 30px;
+            border-top: 1px solid #e9ecef;
+            flex-shrink: 0;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: var(--border-radius);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.1);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .modal-button {
+            flex: 1;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 1rem;
+        }
+        
+        .modal-button.primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+        
+        .modal-button.secondary {
+            background: #f8f9fa;
+            color: var(--text-color);
+            border: 2px solid #e9ecef;
+        }
+        
+        .modal-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Delete Confirmation Modal */
+        .delete-modal .modal-content {
+            max-width: 450px;
+        }
+        
+        .delete-modal .modal-body {
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .delete-icon {
+            font-size: 4rem;
+            color: #dc3545;
+            margin-bottom: 20px;
+        }
+        
+        .delete-modal h4 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+        
+        .delete-modal p {
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .delete-modal-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .delete-confirm {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .delete-cancel {
+            background: #6c757d;
+            color: white;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--dark-color), #0d2c1a);
+            color: white;
+            padding: 80px 0 30px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            color: var(--light-color);
+            font-weight: 700;
+        }
+        
+        .footer-column p {
+            color: #ccc;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .social-link:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .marketplace-hero h1 {
+                font-size: 3rem;
+            }
+            
+            .cart-sidebar {
+                width: 350px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .marketplace-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .marketplace-hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-header h2 {
+                font-size: 2.5rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+            
+            .filters-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-box {
+                min-width: auto;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .modal-content {
+                max-height: 95vh;
+            }
+            
+            .modal-body {
+                padding: 15px 20px;
+            }
+            
+            .modal-header, .modal-footer {
+                padding: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .modal-content {
+                max-height: 98vh;
+            }
+            
+            .modal-body {
+                padding: 10px 15px;
+            }
+            
+            .modal-header, .modal-footer {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <!-- WordPress Logo -->
+            <a href="s.html" class="logo-link">
+                <img src="https://christiandinu46-xqwkv.wordpress.com/wp-content/uploads/2025/10/site_logo_bsky.png" 
+                     alt="Agroboost - Agricultural Marketplace" 
+                     width="52" height="52"
+                     class="site-logo">
+                <div class="logo-text">Agroboost</div>
+            </a>
+            
+            <nav>
+                <ul>
+                    <li><a href="s.html">Home</a></li>
+                    <li><a href="products.html">Our Products</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="marketplace.html">Marketplace</a></li>
+                    <li><a href="news.html">News</a></li>
+                    <li><a href="aboutus.html">About us</a></li>
+                    <li><a href="careers.html">Careers</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <!-- Cart Icon -->
+            <div class="cart-icon" onclick="toggleCart()">
+                🛒
+                <div class="cart-count" id="cartCount">0</div>
+            </div>
+            
+            <!-- Add Item Button -->
+            <button class="add-item-btn" onclick="openAddItemModal()">
+                <span>+</span> Add Item
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="marketplace-hero">
+        <div class="container">
+            <div class="marketplace-hero-content">
+                <h1>Agricultural Equipment Marketplace</h1>
+                <p>Discover premium farm machinery, tools, and supplies at competitive prices. Find everything you need for modern farming operations.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="marketplace-filters">
+        <div class="container">
+            <div class="filters-container">
+                <div class="search-box">
+                    <input type="text" placeholder="Search for equipment, tools, parts..." id="search-input">
+                </div>
+                <div class="category-filter">
+                    <select id="category-select">
+                        <option value="">All Categories</option>
+                        <option value="tractors">Tractors</option>
+                        <option value="irrigation">Irrigation</option>
+                        <option value="harvesting">Harvesting</option>
+                        <option value="tools">Tools & Accessories</option>
+                        <option value="parts">Parts & Service</option>
+                    </select>
+                </div>
+                <div class="price-filter">
+                    <select id="price-select">
+                        <option value="">Any Price</option>
+                        <option value="0-1000">Under $1,000</option>
+                        <option value="1000-5000">$1,000 - $5,000</option>
+                        <option value="5000-10000">$5,000 - $10,000</option>
+                        <option value="10000+">Over $10,000</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured Equipment</h2>
+                <p>Browse our selection of high-quality agricultural machinery and tools</p>
+            </div>
+            
+            <div class="products-grid" id="products-grid">
+                <!-- Products will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Shopping Cart</h3>
+            <button class="close-cart" onclick="toggleCart()">×</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be dynamically added here -->
+            <div class="empty-cart">
+                <div class="empty-cart-icon">🛒</div>
+                <p>Your cart is empty</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">
+                Proceed to Checkout
+                <span>→</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Add Item Modal -->
+    <div class="modal" id="addItemModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Equipment</h3>
+            </div>
+            <div class="modal-body">
+                <form id="addItemForm">
+                    <div class="form-group">
+                        <label for="itemName">Equipment Name</label>
+                        <input type="text" id="itemName" required placeholder="e.g., John Deere 5075E Tractor">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="itemCategory">Category</label>
+                            <select id="itemCategory" required>
+                                <option value="">Select Category</option>
+                                <option value="tractors">Tractors</option>
+                                <option value="irrigation">Irrigation</option>
+                                <option value="harvesting">Harvesting</option>
+                                <option value="tools">Tools & Accessories</option>
+                                <option value="parts">Parts & Service</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="itemType">Condition</label>
+                            <select id="itemType" required>
+                                <option value="new">New</option>
+                                <option value="used">Used</option>
+                                <option value="offer">Special Offer</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="itemPrice">Price ($)</label>
+                            <input type="number" id="itemPrice" required min="0" step="0.01" placeholder="e.g., 45999">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="itemOriginalPrice">Original Price ($)</label>
+                            <input type="number" id="itemOriginalPrice" min="0" step="0.01" placeholder="Leave empty if no discount">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="itemImage">Image URL</label>
+                        <input type="text" id="itemImage" placeholder="Enter image URL or leave empty for default">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="itemDescription">Description</label>
+                        <textarea id="itemDescription" required placeholder="Describe the equipment features and condition"></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="itemRating">Rating (1-5)</label>
+                            <input type="number" id="itemRating" min="1" max="5" step="0.1" value="4.5">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="itemReviews">Number of Reviews</label>
+                            <input type="number" id="itemReviews" min="0" value="0">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="itemBadge">Badge (Optional)</label>
+                        <input type="text" id="itemBadge" placeholder="e.g., Popular, Best Value, New">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <div class="modal-buttons">
+                    <button type="button" class="modal-button secondary" onclick="closeAddItemModal()">Cancel</button>
+                    <button type="button" class="modal-button primary" onclick="submitAddItemForm()">Add Equipment</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal delete-modal" id="deleteModal">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="delete-icon">🗑️</div>
+                <h4>Delete Equipment</h4>
+                <p>Are you sure you want to delete "<span id="deleteItemName"></span>"? This action cannot be undone.</p>
+                <div class="delete-modal-buttons">
+                    <button type="button" class="modal-button delete-cancel" onclick="closeDeleteModal()">Cancel</button>
+                    <button type="button" class="modal-button delete-confirm" onclick="confirmDelete()">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h3>About Agroboost</h3>
+                    <p>Agroboost is Greece's premier digital agricultural marketplace, connecting producers directly with consumers and businesses while preserving traditional farming values.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">fb</a>
+                        <a href="#" class="social-link">ig</a>
+                        <a href="#" class="social-link">in</a>
+                        <a href="#" class="social-link">yt</a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="s.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="marketplace.html">Marketplace</a></li>
+                        <li><a href="news.html">News & Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="services.html">Agricultural Machinery</a></li>
+                        <li><a href="services.html">Fertilizers & Protection</a></li>
+                        <li><a href="services.html">Consulting Services</a></li>
+                        <li><a href="services.html">Export Assistance</a></li>
+                        <li><a href="services.html">Training Programs</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><a href="tel:+302101234567">+30 210 123 4567</a></li>
+                        <li><a href="mailto:info@agroboost.gr">info@agroboost.gr</a></li>
+                        <li><a href="#">Agricultural Business Park<br>Athens, Greece 10445</a></li>
+                        <li><a href="contact.html">Get Directions</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Agroboost - Greek Agricultural Marketplace. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Shopping Cart Data (shared across pages)
+        let cart = JSON.parse(localStorage.getItem('agroboost_cart')) || [];
+        
+        // User-added products
+        let userProducts = JSON.parse(localStorage.getItem('agroboost_user_products')) || [];
+        
+        // Track item to delete
+        let itemToDelete = null;
+        
+        // Update cart count on page load
+        updateCartCount();
+        
+        // Sample product data with your local images
+        const defaultProducts = [
+            {
+                id: 1,
+                name: "John Deere 5075E Tractor",
+                category: "tractors",
+                price: 45999,
+                originalPrice: 52999,
+                image: "548d135f-e153-412d-9c65-7c5820914ba3_FIXED_WIDTH_650.jpg",
+                description: "75 HP utility tractor with advanced features for modern farming.",
+                rating: 4.8,
+                reviews: 42,
+                badge: "Popular",
+                type: "new"
+            },
+            {
+                id: 2,
+                name: "Drip Irrigation System",
+                category: "irrigation",
+                price: 1250,
+                originalPrice: 1500,
+                image: "na-czym-polega-nawadnianie-kropelkowe.png",
+                description: "Complete drip irrigation kit for efficient water management.",
+                rating: 4.5,
+                reviews: 28,
+                badge: "Eco-Friendly",
+                type: "offer"
+            },
+            {
+                id: 3,
+                name: "Combine Harvester",
+                category: "harvesting",
+                price: 125000,
+                originalPrice: 145000,
+                image: "810XrA8hDML._AC_SL1500_.jpg",
+                description: "Advanced combine harvester with grain loss monitoring.",
+                rating: 4.9,
+                reviews: 15,
+                badge: "Premium",
+                type: "offer"
+            },
+            {
+                id: 4,
+                name: "Professional Tool Set",
+                category: "tools",
+                price: 350,
+                image: "59CA4FD33AFFFD366DD67C5F21707997E35CCE0E94470D4D3304C4558FEB8EC3.jpeg",
+                description: "Complete set of professional farming tools and accessories.",
+                rating: 4.3,
+                reviews: 67,
+                badge: "Best Value",
+                type: "new"
+            },
+            {
+                id: 5,
+                name: "Tractor Replacement Parts Kit",
+                category: "parts",
+                price: 890,
+                image: "40376_pic1.jpg",
+                description: "Essential replacement parts for common tractor models.",
+                rating: 4.6,
+                reviews: 33,
+                badge: null,
+                type: "used"
+            },
+            {
+                id: 6,
+                name: "Compact Utility Tractor",
+                category: "tractors",
+                price: 28999,
+                image: "100-series-studio-image-r4g031966_rrd.avif",
+                description: "25 HP compact tractor perfect for small to medium farms.",
+                rating: 4.7,
+                reviews: 51,
+                badge: "New",
+                type: "used"
+            }
+        ];
+
+        // Get all products (default + user added)
+        function getAllProducts() {
+            return [...defaultProducts, ...userProducts];
+        }
+
+        // Function to display products with quantity controls
+        function displayProducts(productsToShow) {
+            const productsGrid = document.getElementById('products-grid');
+            productsGrid.innerHTML = '';
+
+            productsToShow.forEach(product => {
+                const hasDiscount = product.originalPrice && product.originalPrice > product.price;
+                const discountPercent = hasDiscount ? Math.round((1 - product.price / product.originalPrice) * 100) : 0;
+                const isUserAdded = userProducts.some(p => p.id === product.id);
+                
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.setAttribute('data-category', product.category);
+                productCard.innerHTML = `
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}" onerror="this.src='https://via.placeholder.com/400x300?text=Equipment+Image'">
+                        ${product.badge ? `<span class="product-badge">${product.badge}</span>` : ''}
+                        ${hasDiscount ? `<span class="product-badge discount-badge">-${discountPercent}%</span>` : ''}
+                        ${isUserAdded ? `<span class="product-badge user-added-badge">Your Item</span>` : ''}
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">${product.category.charAt(0).toUpperCase() + product.category.slice(1)} • ${product.type.charAt(0).toUpperCase() + product.type.slice(1)}</div>
+                        <h3>${product.name}</h3>
+                        <p>${product.description}</p>
+                        <div class="product-price">
+                            ${hasDiscount ? 
+                                `<span class="original-price">$${product.originalPrice.toLocaleString()}</span>` 
+                                : ''}
+                            $${product.price.toLocaleString()}
+                        </div>
+                        <div class="product-meta">
+                            <div class="product-rating">★ ${product.rating} (${product.reviews})</div>
+                        </div>
+                        <div class="quantity-selector">
+                            <label class="quantity-label">Quantity:</label>
+                            <input type="number" class="quantity-input" value="1" min="1" step="1" data-price="${product.price}">
+                        </div>
+                        <button class="product-button" onclick="addToCart(this)">
+                            Add to Cart
+                            <span>→</span>
+                        </button>
+                        ${isUserAdded ? `
+                            <button class="delete-button" onclick="openDeleteModal(${product.id}, '${product.name}')">
+                                <span>🗑️</span> Delete Item
+                            </button>
+                        ` : ''}
+                    </div>
+                `;
+                productsGrid.appendChild(productCard);
+            });
+        }
+
+        // Add to Cart function
+        function addToCart(button) {
+            const productCard = button.closest('.product-card');
+            const productName = productCard.querySelector('h3').textContent;
+            const productCategory = productCard.querySelector('.product-category').textContent;
+            const productImage = productCard.querySelector('img').src;
+            const productPrice = parseFloat(productCard.querySelector('.quantity-input').getAttribute('data-price'));
+            const quantity = parseInt(productCard.querySelector('.quantity-input').value);
+            
+            // Validate quantity
+            if (quantity < 1) {
+                alert('Minimum quantity is 1');
+                return;
+            }
+            
+            // Check if product already exists in cart
+            const existingItemIndex = cart.findIndex(item => item.name === productName);
+            
+            if (existingItemIndex > -1) {
+                // Update quantity if product exists
+                cart[existingItemIndex].quantity += quantity;
+            } else {
+                // Add new item to cart
+                cart.push({
+                    name: productName,
+                    category: productCategory,
+                    image: productImage,
+                    price: productPrice,
+                    quantity: quantity
+                });
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('agroboost_cart', JSON.stringify(cart));
+            
+            // Update UI
+            updateCartCount();
+            updateCartDisplay();
+            
+            // Show success message
+            alert(`${quantity} ${productName} added to cart!`);
+        }
+        
+        // Remove from Cart function
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('agroboost_cart', JSON.stringify(cart));
+            updateCartCount();
+            updateCartDisplay();
+        }
+        
+        // Update cart count
+        function updateCartCount() {
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            document.getElementById('cartCount').textContent = totalItems;
+        }
+        
+        // Update cart display
+        function updateCartDisplay() {
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="empty-cart">
+                        <div class="empty-cart-icon">🛒</div>
+                        <p>Your cart is empty</p>
+                    </div>
+                `;
+                cartTotal.textContent = '$0.00';
+                return;
+            }
+            
+            let itemsHTML = '';
+            let total = 0;
+            
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                itemsHTML += `
+                    <div class="cart-item">
+                        <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+                        <div class="cart-item-details">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-category">${item.category}</div>
+                            <div class="cart-item-price">$${item.price.toLocaleString()}</div>
+                            <div class="cart-item-quantity">Quantity: ${item.quantity}</div>
+                        </div>
+                        <button class="remove-item" onclick="removeFromCart(${index})">×</button>
+                    </div>
+                `;
+            });
+            
+            cartItems.innerHTML = itemsHTML;
+            cartTotal.textContent = `$${total.toLocaleString()}`;
+        }
+        
+        // Toggle cart sidebar
+        function toggleCart() {
+            const cartSidebar = document.getElementById('cartSidebar');
+            cartSidebar.classList.toggle('active');
+            updateCartDisplay();
+        }
+        
+        // Checkout function
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            
+            alert('Thank you for your order! This is a demo - in a real application, you would be redirected to the checkout process.');
+            
+            // Clear cart after checkout
+            cart = [];
+            localStorage.setItem('agroboost_cart', JSON.stringify(cart));
+            updateCartCount();
+            updateCartDisplay();
+            toggleCart();
+        }
+
+        // Filter products function
+        function filterProducts() {
+            const searchTerm = document.getElementById('search-input').value.toLowerCase();
+            const category = document.getElementById('category-select').value;
+            const priceRange = document.getElementById('price-select').value;
+            const urlFilter = getFilterFromURL();
+
+            const allProducts = getAllProducts();
+            
+            let filteredProducts = allProducts.filter(product => {
+                const matchesSearch = product.name.toLowerCase().includes(searchTerm) || 
+                                     product.description.toLowerCase().includes(searchTerm);
+                const matchesCategory = !category || product.category === category;
+                
+                let matchesPrice = true;
+                if (priceRange) {
+                    if (priceRange === '0-1000') {
+                        matchesPrice = product.price < 1000;
+                    } else if (priceRange === '1000-5000') {
+                        matchesPrice = product.price >= 1000 && product.price <= 5000;
+                    } else if (priceRange === '5000-10000') {
+                        matchesPrice = product.price >= 5000 && product.price <= 10000;
+                    } else if (priceRange === '10000+') {
+                        matchesPrice = product.price > 10000;
+                    }
+                }
+
+                let matchesURLFilter = true;
+                if (urlFilter === 'offers') {
+                    matchesURLFilter = product.type === 'offer';
+                } else if (urlFilter === 'used') {
+                    matchesURLFilter = product.type === 'used';
+                } else if (urlFilter === 'new') {
+                    matchesURLFilter = product.type === 'new';
+                }
+
+                return matchesSearch && matchesCategory && matchesPrice && matchesURLFilter;
+            });
+
+            displayProducts(filteredProducts);
+        }
+
+        // Function to handle URL parameters for filtering
+        function getFilterFromURL() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('filter');
+        }
+
+        // Add Item Modal Functions
+        function openAddItemModal() {
+            document.getElementById('addItemModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        }
+        
+        function closeAddItemModal() {
+            document.getElementById('addItemModal').style.display = 'none';
+            document.body.style.overflow = ''; // Restore scrolling
+            document.getElementById('addItemForm').reset();
+        }
+        
+        // Handle form submission for adding new items
+        function submitAddItemForm() {
+            // Get form values
+            const name = document.getElementById('itemName').value;
+            const category = document.getElementById('itemCategory').value;
+            const type = document.getElementById('itemType').value;
+            const price = parseFloat(document.getElementById('itemPrice').value);
+            const originalPrice = document.getElementById('itemOriginalPrice').value ? 
+                parseFloat(document.getElementById('itemOriginalPrice').value) : null;
+            const image = document.getElementById('itemImage').value || 
+                'https://via.placeholder.com/400x300?text=Equipment+Image';
+            const description = document.getElementById('itemDescription').value;
+            const rating = parseFloat(document.getElementById('itemRating').value);
+            const reviews = parseInt(document.getElementById('itemReviews').value);
+            const badge = document.getElementById('itemBadge').value || null;
+            
+            // Validate required fields
+            if (!name || !category || !type || !price || !description) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            // Create new product object
+            const newProduct = {
+                id: Date.now(), // Use timestamp as unique ID
+                name,
+                category,
+                type,
+                price,
+                originalPrice,
+                image,
+                description,
+                rating,
+                reviews,
+                badge
+            };
+            
+            // Add to user products array
+            userProducts.push(newProduct);
+            
+            // Save to localStorage
+            localStorage.setItem('agroboost_user_products', JSON.stringify(userProducts));
+            
+            // Close modal and reset form
+            closeAddItemModal();
+            
+            // Refresh product display
+            filterProducts();
+            
+            // Show success message
+            alert('Equipment added successfully!');
+        }
+
+        // Delete Item Functions
+        function openDeleteModal(productId, productName) {
+            itemToDelete = productId;
+            document.getElementById('deleteItemName').textContent = productName;
+            document.getElementById('deleteModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').style.display = 'none';
+            document.body.style.overflow = '';
+            itemToDelete = null;
+        }
+        
+        function confirmDelete() {
+            if (!itemToDelete) return;
+            
+            // Remove item from user products
+            userProducts = userProducts.filter(product => product.id !== itemToDelete);
+            
+            // Save to localStorage
+            localStorage.setItem('agroboost_user_products', JSON.stringify(userProducts));
+            
+            // Close modal
+            closeDeleteModal();
+            
+            // Refresh product display
+            filterProducts();
+            
+            // Show success message
+            alert('Equipment deleted successfully!');
+        }
+
+        // Event listeners for filters
+        document.getElementById('search-input').addEventListener('input', filterProducts);
+        document.getElementById('category-select').addEventListener('change', filterProducts);
+        document.getElementById('price-select').addEventListener('change', filterProducts);
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(e) {
+            if (e.target === document.getElementById('addItemModal')) {
+                closeAddItemModal();
+            }
+            if (e.target === document.getElementById('deleteModal')) {
+                closeDeleteModal();
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                if (document.getElementById('addItemModal').style.display === 'flex') {
+                    closeAddItemModal();
+                }
+                if (document.getElementById('deleteModal').style.display === 'flex') {
+                    closeDeleteModal();
+                }
+            }
+        });
+
+        // Initial display - check for URL filters
+        const urlFilter = getFilterFromURL();
+        if (urlFilter) {
+            filterProducts();
+        } else {
+            displayProducts(getAllProducts());
+        }
+        
+        // Animation on scroll
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.product-card');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        }
+        
+        // Set initial state for animation
+        document.querySelectorAll('.product-card').forEach(element => {
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(30px)';
+            element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        });
+        
+        // Add scroll event listener
+        window.addEventListener('scroll', animateOnScroll);
+        // Initial check
+        animateOnScroll();
+        
+        console.log('Agroboost Marketplace page loaded successfully!');
+    </script>
+</body>
+</html>

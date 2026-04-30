@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Careers - Agroboost</title>
+    <style>
+        :root {
+            --primary-color: #2d6a4f;
+            --secondary-color: #40916c;
+            --light-color: #d8f3dc;
+            --dark-color: #1b4332;
+            --accent-color: #f4a261;
+            --text-color: #333;
+            --light-text: #f8f9fa;
+            --border-radius: 12px;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.7;
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background-color: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo-link {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 12px;
+        }
+        
+        .site-logo {
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+        
+        .logo-link:hover .site-logo {
+            transform: scale(1.05);
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: var(--primary-color);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+        
+        nav ul li a:hover {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* Hero Section */
+        .careers-hero {
+            background: linear-gradient(135deg, var(--light-color) 0%, #b7e4c7 100%);
+            padding: 140px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .careers-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+        
+        .careers-hero-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .careers-hero h1 {
+            font-size: 3.5rem;
+            color: var(--dark-color);
+            margin-bottom: 25px;
+            line-height: 1.1;
+            font-weight: 800;
+        }
+        
+        .careers-hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            color: #444;
+            opacity: 0.9;
+        }
+        
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(45, 106, 79, 0.3);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(45, 106, 79, 0.4);
+        }
+        
+        /* Benefits Section */
+        .benefits-section {
+            padding: 120px 0;
+            background: white;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+        
+        .section-header h2 {
+            font-size: 3rem;
+            color: var(--dark-color);
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+        
+        .section-header p {
+            max-width: 600px;
+            margin: 0 auto;
+            color: #666;
+            font-size: 1.2rem;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+        
+        .benefit-card {
+            background: white;
+            border-radius: 20px;
+            padding: 50px 40px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .benefit-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .benefit-icon {
+            font-size: 4rem;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: var(--primary-color);
+            display: inline-block;
+            transition: var(--transition);
+        }
+        
+        .benefit-card:hover .benefit-icon {
+            transform: scale(1.2) rotate(10deg);
+        }
+        
+        .benefit-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+            font-weight: 700;
+        }
+        
+        .benefit-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+        
+        /* Jobs Section */
+        .jobs-section {
+            padding: 120px 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+        
+        .jobs-filter {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .filter-btn {
+            background: white;
+            border: 2px solid var(--primary-color);
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(45, 106, 79, 0.3);
+        }
+        
+        .jobs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+        }
+        
+        .job-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border-left: 5px solid var(--primary-color);
+        }
+        
+        .job-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .job-title {
+            font-size: 1.5rem;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .job-type {
+            background: linear-gradient(135deg, var(--accent-color), #e76f51);
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        
+        .job-meta {
+            display: flex;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .job-meta-item {
+            display: flex;
+            align-items: center;
+            color: #666;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        
+        .job-description {
+            margin-bottom: 25px;
+            color: #666;
+            line-height: 1.7;
+        }
+        
+        .job-requirements {
+            margin-bottom: 30px;
+        }
+        
+        .job-requirements h4 {
+            margin-bottom: 15px;
+            color: var(--dark-color);
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+        
+        .job-requirements ul {
+            padding-left: 20px;
+            color: #666;
+        }
+        
+        .job-requirements li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+        
+        .apply-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            justify-content: center;
+            font-size: 1rem;
+        }
+        
+        .apply-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(64, 145, 108, 0.3);
+        }
+        
+        /* Application Section */
+        .application-section {
+            padding: 120px 0;
+            background: white;
+        }
+        
+        .application-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+        
+        .application-info {
+            background: white;
+            border-radius: 20px;
+            padding: 50px 40px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .application-info::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        }
+        
+        .application-info:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .application-info h2 {
+            font-size: 2.2rem;
+            color: var(--dark-color);
+            margin-bottom: 40px;
+            font-weight: 800;
+            text-align: center;
+        }
+        
+        .application-steps {
+            margin-bottom: 40px;
+        }
+        
+        .step-item {
+            display: flex;
+            margin-bottom: 35px;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            background: var(--light-color);
+        }
+        
+        .step-item:hover {
+            background: linear-gradient(135deg, var(--light-color), #b7e4c7);
+            transform: translateX(10px);
+        }
+        
+        .step-number {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            flex-shrink: 0;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+        
+        .step-item:hover .step-number {
+            transform: scale(1.1) rotate(10deg);
+        }
+        
+        .step-text h3 {
+            margin-bottom: 8px;
+            color: var(--dark-color);
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+        
+        .step-text p {
+            color: #666;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        
+        .application-form {
+            background: white;
+            border-radius: 20px;
+            padding: 50px 40px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .application-form::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(135deg, var(--accent-color), #e76f51);
+        }
+        
+        .application-form:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .application-form h2 {
+            font-size: 2.2rem;
+            color: var(--dark-color);
+            margin-bottom: 40px;
+            font-weight: 800;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--dark-color);
+            font-size: 1rem;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e9ecef;
+            border-radius: var(--border-radius);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: #f8f9fa;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .file-upload {
+            border: 2px dashed #ddd;
+            border-radius: var(--border-radius);
+            padding: 30px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            background: #f8f9fa;
+        }
+        
+        .file-upload:hover {
+            border-color: var(--primary-color);
+            background: var(--light-color);
+            transform: translateY(-2px);
+        }
+        
+        .file-upload input {
+            display: none;
+        }
+        
+        .submit-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(45, 106, 79, 0.3);
+            width: 100%;
+            justify-content: center;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(45, 106, 79, 0.4);
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--dark-color), #0d2c1a);
+            color: white;
+            padding: 80px 0 30px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            color: var(--light-color);
+            font-weight: 700;
+        }
+        
+        .footer-column p {
+            color: #ccc;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .social-link:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .application-container {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+            
+            .careers-hero h1 {
+                font-size: 3rem;
+            }
+            
+            .jobs-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .careers-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .careers-hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-header h2 {
+                font-size: 2.5rem;
+            }
+            
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .benefit-card, .application-info, .application-form {
+                padding: 40px 30px;
+            }
+            
+            .job-card {
+                padding: 30px 25px;
+            }
+            
+            .jobs-filter {
+                gap: 10px;
+            }
+            
+            .filter-btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <!-- WordPress Logo -->
+            <a href="s.html" class="logo-link">
+                <img src="https://christiandinu46-xqwkv.wordpress.com/wp-content/uploads/2025/10/site_logo_bsky.png" 
+                     alt="Agroboost - Agricultural Marketplace" 
+                     width="52" height="52"
+                     class="site-logo">
+                <div class="logo-text">Agroboost</div>
+            </a>
+            
+            <nav>
+                <ul>
+                    <li><a href="s.html">Home</a></li>
+                    <li><a href="products.html">Our Products</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="marketplace.html">Marketplace</a></li>
+                    <li><a href="news.html">News</a></li>
+                    <li><a href="aboutus.html">About us</a></li>
+                    <li><a href="careers.html">Careers</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="careers-hero">
+        <div class="container">
+            <div class="careers-hero-content">
+                <h1>Join the Agroboost Team</h1>
+                <p>Help us revolutionize Greek agriculture by connecting farmers with technology, markets, and opportunities. Be part of the digital transformation of Greece's agricultural heritage.</p>
+                <a href="#job-listings" class="cta-button">
+                    View Open Positions
+                    <span>→</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Work With Agroboost?</h2>
+                <p>We're building the future of Greek agriculture while preserving its rich traditions</p>
+            </div>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">🌱</div>
+                    <h3>Support Greek Farmers</h3>
+                    <p>Your work directly helps Greek agricultural producers reach new markets and grow their businesses while preserving traditional methods.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">💼</div>
+                    <h3>Career Growth</h3>
+                    <p>We invest in our employees with training programs and advancement opportunities in the growing agri-tech sector across Greece.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">⚖️</div>
+                    <h3>Work-Life Balance</h3>
+                    <p>Flexible schedules and remote work options to support your lifestyle while working with agricultural communities throughout Greece.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">🏥</div>
+                    <h3>Comprehensive Benefits</h3>
+                    <p>Health insurance, competitive salaries, and wellness programs designed to support you and your family across Greece.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">🤝</div>
+                    <h3>Collaborative Culture</h3>
+                    <p>Work with passionate agricultural experts and technology professionals dedicated to transforming Greek farming practices.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">🌍</div>
+                    <h3>National Impact</h3>
+                    <p>Be part of a company making a real difference in agricultural communities across all regions of Greece.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jobs Section -->
+    <section class="jobs-section" id="job-listings">
+        <div class="container">
+            <div class="section-header">
+                <h2>Agricultural Opportunities Across Greece</h2>
+                <p>Join our mission to connect Greek farmers with digital solutions and global markets</p>
+            </div>
+            
+            <div class="jobs-filter">
+                <button class="filter-btn active" data-filter="all">All Positions</button>
+                <button class="filter-btn" data-filter="tech">Technology</button>
+                <button class="filter-btn" data-filter="sales">Sales & Marketing</button>
+                <button class="filter-btn" data-filter="agriculture">Agriculture</button>
+                <button class="filter-btn" data-filter="operations">Operations</button>
+            </div>
+            
+            <div class="jobs-grid">
+                <div class="job-card" data-category="agriculture">
+                    <div class="job-header">
+                        <div>
+                            <h3 class="job-title">Agricultural Field Agent</h3>
+                            <span class="job-type">Full-time</span>
+                        </div>
+                    </div>
+                    <div class="job-meta">
+                        <div class="job-meta-item">📍 Peloponnese Region</div>
+                        <div class="job-meta-item">💼 Agriculture</div>
+                        <div class="job-meta-item">⏰ Posted 2 days ago</div>
+                    </div>
+                    <p class="job-description">Local olive oil producer seeks field agent to support farmers with modern cultivation techniques and product quality assurance across the Peloponnese region.</p>
+                    <div class="job-requirements">
+                        <h4>Key Responsibilities:</h4>
+                        <ul>
+                            <li>Visit local farms and provide cultivation guidance for olive production</li>
+                            <li>Monitor olive oil quality and ensure PDO certification standards</li>
+                            <li>Train farmers on sustainable and organic farming practices</li>
+                            <li>Collect production data and generate regional agricultural reports</li>
+                        </ul>
+                    </div>
+                    <button class="apply-btn" data-job="Agricultural Field Agent">
+                        Apply Now
+                        <span>→</span>
+                    </button>
+                </div>
+                
+                <div class="job-card" data-category="sales">
+                    <div class="job-header">
+                        <div>
+                            <h3 class="job-title">Agricultural Products Sales</h3>
+                            <span class="job-type">Full-time</span>
+                        </div>
+                    </div>
+                    <div class="job-meta">
+                        <div class="job-meta-item">📍 Crete</div>
+                        <div class="job-meta-item">💼 Sales & Marketing</div>
+                        <div class="job-meta-item">⏰ Posted 5 days ago</div>
+                    </div>
+                    <p class="job-description">Honey production cooperative looking for sales representative to expand market reach for premium Greek thyme honey and other bee products.</p>
+                    <div class="job-requirements">
+                        <h4>Key Responsibilities:</h4>
+                        <ul>
+                            <li>Build relationships with domestic and international specialty food buyers</li>
+                            <li>Develop sales strategies for organic honey and bee products</li>
+                            <li>Attend agricultural trade shows and food exhibitions</li>
+                            <li>Coordinate with local beekeepers and production facilities</li>
+                        </ul>
+                    </div>
+                    <button class="apply-btn" data-job="Agricultural Products Sales">
+                        Apply Now
+                        <span>→</span>
+                    </button>
+                </div>
+                
+                <div class="job-card" data-category="agriculture">
+                    <div class="job-header">
+                        <div>
+                            <h3 class="job-title">Vineyard Manager</h3>
+                            <span class="job-type">Full-time</span>
+                        </div>
+                    </div>
+                    <div class="job-meta">
+                        <div class="job-meta-item">📍 Nemea, Peloponnese</div>
+                        <div class="job-meta-item">💼 Agriculture</div>
+                        <div class="job-meta-item">⏰ Posted 1 week ago</div>
+                    </div>
+                    <p class="job-description">Historic wine estate seeking experienced vineyard manager to oversee 50-hectare vineyard specializing in Agiorgitiko grape production.</p>
+                    <div class="job-requirements">
+                        <h4>Key Responsibilities:</h4>
+                        <ul>
+                            <li>Manage daily vineyard operations and seasonal staff</li>
+                            <li>Implement sustainable viticulture and organic practices</li>
+                            <li>Monitor grape quality and optimize harvest timing</li>
+                            <li>Coordinate with winemaking team on production requirements</li>
+                        </ul>
+                    </div>
+                    <button class="apply-btn" data-job="Vineyard Manager">
+                        Apply Now
+                        <span>→</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Application Section -->
+    <section class="application-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Join Our Agricultural Network</h2>
+                <p>Ready to contribute to the future of Greek agriculture? Start your application today</p>
+            </div>
+            
+            <div class="application-container">
+                <div class="application-info">
+                    <h2>Our Hiring Process</h2>
+                    
+                    <div class="application-steps">
+                        <div class="step-item">
+                            <div class="step-number">1</div>
+                            <div class="step-text">
+                                <h3>Application Review</h3>
+                                <p>Our agricultural specialists review your application and experience with Greek farming practices.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="step-item">
+                            <div class="step-number">2</div>
+                            <div class="step-text">
+                                <h3>Initial Interview</h3>
+                                <p>We'll schedule a call to discuss your background and passion for Greek agriculture.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="step-item">
+                            <div class="step-number">3</div>
+                            <div class="step-text">
+                                <h3>Skills Assessment</h3>
+                                <p>Depending on the role, we may assess your technical knowledge or agricultural expertise.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="step-item">
+                            <div class="step-number">4</div>
+                            <div class="step-text">
+                                <h3>Final Interview</h3>
+                                <p>Meet with team members and agricultural partners across different Greek regions.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="step-item">
+                            <div class="step-number">5</div>
+                            <div class="step-text">
+                                <h3>Offer & Onboarding</h3>
+                                <p>If selected, we'll extend an offer and begin your integration into Greek agricultural innovation.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <p style="text-align: center; margin-top: 30px; font-weight: 600;">
+                        <strong>Questions?</strong> Contact our HR team at <a href="mailto:careers@agroboost.gr" style="color: var(--primary-color);">careers@agroboost.gr</a>
+                    </p>
+                </div>
+                
+                <div class="application-form">
+                    <h2>Apply Now</h2>
+                    <form id="applicationForm">
+                        <div class="form-group">
+                            <label for="applicant-name">Full Name</label>
+                            <input type="text" id="applicant-name" class="form-control" placeholder="Enter your full name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="applicant-email">Email Address</label>
+                            <input type="email" id="applicant-email" class="form-control" placeholder="Enter your email address" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="applicant-phone">Phone Number</label>
+                            <input type="tel" id="applicant-phone" class="form-control" placeholder="Enter your phone number">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="applicant-position">Position Applying For</label>
+                            <input type="text" id="applicant-position" class="form-control" placeholder="Enter the position title" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="applicant-location">Preferred Location in Greece</label>
+                            <input type="text" id="applicant-location" class="form-control" placeholder="Enter preferred Greek region">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="applicant-message">Cover Letter</label>
+                            <textarea id="applicant-message" class="form-control" placeholder="Tell us about your interest in Greek agriculture and relevant experience..." required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Upload Resume</label>
+                            <div class="file-upload" id="resumeUpload">
+                                <p>Click to upload your resume (PDF, DOC, DOCX)</p>
+                                <input type="file" id="resume" accept=".pdf,.doc,.docx">
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">
+                            Submit Application
+                            <span>→</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h3>About Agroboost</h3>
+                    <p>Agroboost is Greece's premier digital agricultural marketplace, connecting producers directly with consumers and businesses while preserving traditional farming values.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">fb</a>
+                        <a href="#" class="social-link">ig</a>
+                        <a href="#" class="social-link">in</a>
+                        <a href="#" class="social-link">yt</a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="s.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="marketplace.html">Marketplace</a></li>
+                        <li><a href="news.html">News & Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="services.html">Agricultural Machinery</a></li>
+                        <li><a href="services.html">Fertilizers & Protection</a></li>
+                        <li><a href="services.html">Consulting Services</a></li>
+                        <li><a href="services.html">Export Assistance</a></li>
+                        <li><a href="services.html">Training Programs</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><a href="tel:+302101234567">+30 210 123 4567</a></li>
+                        <li><a href="mailto:info@agroboost.gr">info@agroboost.gr</a></li>
+                        <li><a href="#">Agricultural Business Park<br>Athens, Greece 10445</a></li>
+                        <li><a href="contact.html">Get Directions</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Agroboost - Greek Agricultural Marketplace. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Job filtering functionality
+        document.querySelectorAll('.filter-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                // Update active button
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                button.classList.add('active');
+                
+                // Filter jobs
+                const filter = button.getAttribute('data-filter');
+                const jobCards = document.querySelectorAll('.job-card');
+                
+                jobCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Apply button functionality
+        document.querySelectorAll('.apply-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                const jobTitle = button.getAttribute('data-job');
+                document.getElementById('applicant-position').value = jobTitle;
+                
+                // Scroll to application form
+                document.querySelector('.application-section').scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // File upload functionality
+        document.getElementById('resumeUpload').addEventListener('click', function() {
+            document.getElementById('resume').click();
+        });
+        
+        document.getElementById('resume').addEventListener('change', function() {
+            const fileName = this.files[0] ? this.files[0].name : 'No file chosen';
+            document.getElementById('resumeUpload').innerHTML = `<p>${fileName}</p>`;
+        });
+        
+        // Form submission
+        document.getElementById('applicationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your application! We will review your submission and contact you if there\'s a match with agricultural opportunities in Greece.');
+            this.reset();
+            document.getElementById('resumeUpload').innerHTML = '<p>Click to upload your resume (PDF, DOC, DOCX)</p>';
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+                header.style.boxShadow = '0 5px 30px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+                header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.08)';
+            }
+        });
+
+        // Animation on scroll
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.benefit-card, .job-card, .application-info, .application-form');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        }
+
+        // Set initial state for animation
+        document.querySelectorAll('.benefit-card, .job-card, .application-info, .application-form').forEach(element => {
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(30px)';
+            element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        });
+
+        // Add scroll event listener
+        window.addEventListener('scroll', animateOnScroll);
+        // Initial check
+        animateOnScroll();
+
+        console.log('Agroboost Careers page loaded successfully!');
+    </script>
+</body>
+</html>
